@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 1 — SETUP & HTML DASAR
+  Roadmap: Minggu 1, Hari 1 — "Setup & HTML Dasar"
+  Target hari ini: install VS Code + Live Server; struktur dokumen
+  HTML, heading, paragraf, list, link, dan gambar.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Install VS Code dari https://code.visualstudio.com, lalu di VS Code
+     buka tab Extensions (Ctrl+Shift+X) dan install "Live Server".
+  2. Buka folder "Hari-01-Setup-HTML-Dasar" ini di VS Code
+     (File > Open Folder...).
+  3. Klik kanan file index.html ini > "Open with Live Server".
+     Halaman akan terbuka di browser dan otomatis me-refresh setiap
+     kali kamu menyimpan file (Ctrl+S).
+  4. Kerjakan 5 TANTANGAN di bawah. Tulis jawabanmu langsung di file
+     ini (di bagian yang ditandai). Jangan takut salah — coba dulu,
+     lalu lihat hasilnya di browser.
+  5. Kalau sudah selesai (atau mentok dan butuh bantuan), balas lewat
+     WhatsApp. Juno akan memeriksa kodemu dan memberi koreksi lembut.
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — HTML itu kerangka rumah
+---------------------------------------------------------------------
+  Bayangkan halaman web seperti rumah: HTML adalah kerangka dan
+  dindingnya — ia menentukan APA SAJA yang ada di halaman dan dalam
+  urutan apa. CSS nanti yang mengecat dan menata (Hari 3), dan
+  JavaScript yang membuat rumahnya "hidup" (Hari 8).
+
+  - Setiap bagian ditulis dengan TAG: <nama-tag> isi </nama-tag>.
+    Contoh: <p>Ini paragraf.</p>
+  - Tag pembuka <p> dan penutup </p> selalu berpasangan (kecuali
+    beberapa tag seperti <img> dan <br> yang tidak butuh penutup).
+  - Tag bisa punya ATRIBUT: informasi tambahan di dalam tag pembuka.
+    Contoh: <a href="https://google.com">Kunjungi Google</a>
+    Atribut href di sini memberi tahu tautan itu menuju ke mana.
+  - Setiap dokumen HTML selalu punya kerangka yang sama:
+        <!DOCTYPE html>   -> "ini dokumen HTML modern"
+        <html>            -> pembungkus seluruh halaman
+          <head>          -> info halaman (judul tab, dll; tidak tampil)
+          <body>          -> semua yang TAMPIL di layar
+  - Perhatikan: file ini sendiri adalah contoh hidupnya. Scroll ke
+    bawah dan cocokkan setiap bagian halaman dengan kodenya.
+
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 tag)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai tag-tag itu di tantangan.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hari 1 — Setup &amp; HTML Dasar | Belajar Web Michael</title>
+</head>
+<body>
+
+  <!-- ============================================================
+       CONTOH: halaman sederhana yang memakai semua tag hari ini.
+       Perhatikan kodenya, lalu bandingkan dengan tampilannya.
+       ============================================================ -->
+  <h1>Halo, Saya Michael</h1>
+  <p>Selamat datang di hari pertama belajar web! Halaman ini dibuat
+     hanya dengan HTML — tanpa CSS dan tanpa JavaScript.</p>
+
+  <h2>Tentang Saya</h2>
+  <p>Saya sedang belajar membangun website dari nol selama 60 hari.
+     Target akhirnya: <strong>Aplikasi Pencatat Keuangan</strong> yang
+     bisa mencatat pemasukan dan pengeluaran, plus konversi kurs
+     lewat API.</p>
+
+  <!-- Gambar: ganti "foto-saya.jpg" dengan fotomu sendiri.
+       Letakkan file fotonya di folder yang sama dengan file ini. -->
+  <img src="foto-saya.jpg" alt="Foto Michael" width="200">
+
+  <h2>Tiga Hal yang Saya Sukai</h2>
+  <ul>
+    <li>Belajar hal baru sedikit demi sedikit, tapi konsisten</li>
+    <li>Musik dan podcast sambil bekerja</li>
+    <li>Membangun sesuatu yang bisa dipakai orang lain</li>
+  </ul>
+
+  <h2>Langkah Belajar Saya</h2>
+  <ol>
+    <li>Install VS Code dan Live Server</li>
+    <li>Kenali struktur dasar HTML</li>
+    <li>Latihan membuat halaman sendiri</li>
+  </ol>
+
+  <h2>Tabel Sintaks Target Hari Ini</h2>
+  <table border="1">
+    <tr>
+      <th>Tag</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>&lt;!DOCTYPE html&gt;</td>
+      <td>Memberi tahu browser ini dokumen HTML5</td>
+      <td>&lt;!DOCTYPE html&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;html&gt;</td>
+      <td>Pembungkus seluruh isi halaman</td>
+      <td>&lt;html lang="id"&gt; ... &lt;/html&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;head&gt;</td>
+      <td>Info halaman (judul tab, charset); tidak tampil</td>
+      <td>&lt;head&gt; &lt;title&gt;Judul&lt;/title&gt; &lt;/head&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;title&gt;</td>
+      <td>Judul yang muncul di tab browser</td>
+      <td>&lt;title&gt;Halaman Saya&lt;/title&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;body&gt;</td>
+      <td>Semua konten yang tampil di layar</td>
+      <td>&lt;body&gt; ... &lt;/body&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;h1&gt;–&lt;h6&gt;</td>
+      <td>Judul, dari paling besar (h1) ke paling kecil (h6)</td>
+      <td>&lt;h1&gt;Judul Utama&lt;/h1&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;p&gt;</td>
+      <td>Paragraf teks</td>
+      <td>&lt;p&gt;Satu paragraf.&lt;/p&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td>
+      <td>Daftar tak berurut, berurut, dan butir daftar</td>
+      <td>&lt;ul&gt;&lt;li&gt;Apel&lt;/li&gt;&lt;/ul&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;a&gt;</td>
+      <td>Tautan; atribut href = alamat tujuan</td>
+      <td>&lt;a href="https://google.com"&gt;Google&lt;/a&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;img&gt;</td>
+      <td>Gambar; src = file gambar, alt = teks pengganti</td>
+      <td>&lt;img src="foto.jpg" alt="Foto"&gt;</td>
+    </tr>
+  </table>
+
+  <p>Sumber belajar favorit saya:
+    <a href="https://developer.mozilla.org/id/docs/Web/HTML">MDN Web Docs — HTML</a>
+  </p>
+
+  <!-- ============================================================
+       5 TANTANGAN KODE — kerjakan di bawah ini.
+       Solusi TIDAK ada di file ini; Juno menyimpannya terpisah dan
+       akan membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Lengkapi bagian yang kosong (tanda .......) supaya menjadi
+       dokumen HTML yang benar, lalu buka di Live Server.
+       (Tulis jawabanmu di bawah baris ini, sebagai komentar boleh,
+       atau langsung ganti kode contohnya.)
+       .......
+       <html lang="id">
+       <head>
+         <title>.......</title>
+       </head>
+       <body>
+         <h1>.......</h1>
+         <p>.......</p>
+       </body>
+       .......
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Kode di bawah ini punya 3 kesalahan. Temukan dan perbaiki
+       langsung di sini (hapus komentarnya, tulis versi yang benar):
+
+       <h1>Judul Halaman<h1>
+       <p>Ini paragraf pertama.
+       <a href="https://google.com">Kunjungi Google<a>
+
+       Petunjuk: perhatikan tag penutup dan tanda kurung sudutnya.
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol
+       Buat bagian baru di bawah ini (hapus komentar, tulis kode
+       HTML sungguhan):
+       - Satu <h2> berjudul "Hobi Saya"
+       - Satu daftar tak berurut <ul> berisi 3 hobi kamu
+       - Satu paragraf <p> yang menjelaskan hobi favoritmu
+  -->
+
+  <!-- TANTANGAN 4 — Ubah nilai
+       Ubah kode contoh di atas (bagian "Tentang Saya"):
+       a. Ganti teks "Halo, Saya Michael" menjadi sapaan versimu.
+       b. Ganti link MDN di bawah tabel menjadi situs favoritmu
+          (ubah href DAN teks tautannya).
+       c. Tambahkan satu butir baru ke daftar "Tiga Hal yang Saya Sukai".
+       Simpan, lalu lihat perubahanmu langsung di browser.
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar):
+       a. Apa yang terjadi kalau kamu menulis <p> tanpa </p>?
+          Apakah browser menampilkan error?
+       b. Apa bedanya <ul> dan <ol>? Kapan memakai yang mana?
+       c. Kenapa atribut alt pada <img> penting, padahal gambar
+          tetap tampil tanpa alt?
+  -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Halaman Tentang Saya"
+       Buat file BARU bernama tentang-saya.html di folder ini, berisi:
+       - Judul tab browser dengan namamu
+       - <h1> dengan namamu, satu paragraf perkenalan singkat
+       - Foto dirimu (atau gambar bebas) dengan alt yang jelas
+       - Daftar 3 hobi dan daftar 3 target belajar 60 hari ini
+       - Satu tautan ke situs yang sering kamu kunjungi
+       Tidak perlu rapi seperti desainer — yang penting semua tag
+       hari ini terpakai dan halamannya terbuka dengan benar di
+       Live Server. Ini cikal bakal Halaman Profil di Hari 7!
+       ============================================================ -->
+
+</body>
+</html>
