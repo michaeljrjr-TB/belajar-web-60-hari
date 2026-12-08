@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 2 — HTML SEMANTIK & FORM
+  Roadmap: Minggu 1, Hari 2 — "HTML Semantik & Form"
+  Target hari ini: tag semantik header, nav, main, section, article,
+  aside, footer; membuat form dengan label, input, select, textarea,
+  dan button.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-02-HTML-Semantik-Form" ini di VS Code
+     (File > Open Folder...).
+  2. Klik kanan file index.html ini > "Open with Live Server".
+  3. Kerjakan 5 TANTANGAN di bawah. Tulis jawabanmu langsung di file
+     ini (di bagian yang ditandai). Jangan takut salah — coba dulu,
+     lalu lihat hasilnya di browser.
+  4. Kalau sudah selesai (atau mentok dan butuh bantuan), balas lewat
+     WhatsApp. Juno akan memeriksa kodemu dan memberi koreksi lembut.
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Beri nama pada setiap ruangan
+---------------------------------------------------------------------
+  Kemarin (Hari 1) kita belajar HTML seperti kerangka rumah. Hari ini
+  kita memberi NAMA pada setiap ruangan rumah itu, supaya siapa pun
+  yang membaca kodenya — termasuk kamu sendiri bulan depan — langsung
+  paham bagian mana untuk apa.
+
+  Itulah HTML SEMANTIK: tag yang namanya menjelaskan artinya.
+  <div> itu seperti kotak tanpa label: isinya bisa apa saja. Tapi
+  <header> jelas bagian kepala halaman, <nav> jelas menu navigasi,
+  <main> jelas isi utama, <footer> jelas bagian kaki halaman.
+  Browser tidak mengubah tampilannya (itu tugas CSS, besok), tapi
+  pembaca layar (untuk tunanetra) dan mesin pencari jadi paham
+  struktur halamanmu. Semantik = sopan ke pembaca kode.
+
+  FORM adalah "formulir kertas" di halaman web: tempat pengunjung
+  mengisi data dan mengirimkannya. Setiap isian form selalu punya
+  pasangan:
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" name="nama">
+  - <label> = pertanyaan / keterangan isian ("Nama:")
+  - for="nama" HARUS sama dengan id="nama" pada input-nya, supaya
+    saat label diklik, kursor langsung masuk ke kotaknya.
+  - type pada <input> menentukan jenis isian: text, number, date,
+    email, password, dan lain-lain.
+  - <select> = pilihan dari daftar (dropdown), isinya <option>.
+  - <button type="submit"> = tombol kirim form.
+  Bayangkan form pencatat keuangan: nama transaksi, jumlah uang,
+  kategori, tanggal — persis formulir yang nanti dipakai di Aplikasi
+  Pencatat Keuangan (proyek akhir kita!).
+
+  Perhatikan: file ini sendiri adalah contoh hidupnya. Scroll ke
+  bawah dan cocokkan setiap bagian halaman dengan kodenya.
+
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 tag)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai tag-tag itu di tantangan.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hari 2 — HTML Semantik &amp; Form | Belajar Web Michael</title>
+</head>
+<body>
+
+  <!-- ============================================================
+       CONTOH: halaman "Catatan Keuangan Harian" yang memakai semua
+       tag semantik dan form hari ini. Perhatikan kodenya, lalu
+       bandingkan dengan tampilannya.
+       ============================================================ -->
+
+  <header>
+    <h1>Catatan Keuangan Harian</h1>
+    <p>Catat pemasukan dan pengeluaranmu, sedikit demi sedikit.</p>
+    <nav>
+      <a href="#ringkasan">Ringkasan</a> |
+      <a href="#tambah">Tambah Transaksi</a> |
+      <a href="#tips">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ringkasan">
+      <h2>Ringkasan Hari Ini</h2>
+      <p>Pemasukan: Rp150.000 — Pengeluaran: Rp45.000</p>
+      <p>Sisa hari ini: <strong>Rp105.000</strong></p>
+    </section>
+
+    <section id="tambah">
+      <h2>Tambah Transaksi</h2>
+      <!--
+        CONTOH FORM: isi, kirim (tombolnya belum melakukan apa-apa
+        — itu tugas JavaScript di Hari 25. Hari ini fokus strukturnya).
+      -->
+      <form>
+        <label for="keterangan">Keterangan:</label>
+        <input type="text" id="keterangan" name="keterangan"
+               placeholder="Contoh: Jualan kopi pagi">
+        <br><br>
+
+        <label for="jumlah">Jumlah (Rp):</label>
+        <input type="number" id="jumlah" name="jumlah"
+               placeholder="Contoh: 25000">
+        <br><br>
+
+        <label for="tipe">Tipe:</label>
+        <select id="tipe" name="tipe">
+          <option value="masuk">Pemasukan</option>
+          <option value="keluar">Pengeluaran</option>
+        </select>
+        <br><br>
+
+        <label for="tanggal">Tanggal:</label>
+        <input type="date" id="tanggal" name="tanggal">
+        <br><br>
+
+        <label for="catatan">Catatan:</label>
+        <textarea id="catatan" name="catatan" rows="3"
+                  placeholder="Catatan tambahan (boleh kosong)"></textarea>
+        <br><br>
+
+        <button type="submit">Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <article>
+      <h2>Kenapa Mencatat Itu Penting?</h2>
+      <p>Uang yang tidak dicatat terasa hilang begitu saja. Dengan
+         mencatat setiap pemasukan dan pengeluaran — sekecil apa pun —
+         kamu selalu tahu ke mana uangmu pergi. Kebiasaan kecil ini
+         adalah fondasi Aplikasi Pencatat Keuangan yang akan kita
+         bangun di akhir 60 hari.</p>
+    </article>
+  </main>
+
+  <aside id="tips">
+    <h2>Tips Hari Ini</h2>
+    <ul>
+      <li>Selalu pasangkan <code>label</code> dengan <code>input</code> lewat <code>for</code> dan <code>id</code> yang sama.</li>
+      <li>Pilih <code>type</code> yang tepat: <code>number</code> untuk uang, <code>date</code> untuk tanggal.</li>
+      <li>Satu halaman cukup punya SATU <code>&lt;main&gt;</code>.</li>
+    </ul>
+  </aside>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 2</p>
+    <p><a href="https://developer.mozilla.org/id/docs/Web/HTML">MDN Web Docs — HTML</a></p>
+  </footer>
+
+  <h2>Tabel Sintaks Target Hari Ini</h2>
+  <table border="1">
+    <tr>
+      <th>Tag</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>&lt;header&gt;</td>
+      <td>Kepala halaman / kepala sebuah bagian (judul, logo, menu)</td>
+      <td>&lt;header&gt;&lt;h1&gt;Judul&lt;/h1&gt;&lt;/header&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;nav&gt;</td>
+      <td>Blok navigasi: kumpulan tautan menu</td>
+      <td>&lt;nav&gt;&lt;a href="#awal"&gt;Beranda&lt;/a&gt;&lt;/nav&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;main&gt;</td>
+      <td>Isi UTAMA halaman (hanya satu per halaman)</td>
+      <td>&lt;main&gt; ... isi utama ... &lt;/main&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;section&gt;</td>
+      <td>Satu bagian bertema di dalam halaman</td>
+      <td>&lt;section&gt;&lt;h2&gt;Ringkasan&lt;/h2&gt;...&lt;/section&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;article&gt;</td>
+      <td>Konten yang bisa berdiri sendiri (artikel, kartu, postingan)</td>
+      <td>&lt;article&gt;&lt;h2&gt;Judul&lt;/h2&gt;&lt;p&gt;...&lt;/p&gt;&lt;/article&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;footer&gt;</td>
+      <td>Kaki halaman / kaki sebuah bagian (copyright, tautan bawah)</td>
+      <td>&lt;footer&gt;&lt;p&gt;© 2026 Michael&lt;/p&gt;&lt;/footer&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;form&gt;</td>
+      <td>Wadah formulir; semua isian dan tombol kirim ada di dalamnya</td>
+      <td>&lt;form&gt; ... isian ... &lt;button&gt;Kirim&lt;/button&gt; &lt;/form&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;label&gt;</td>
+      <td>Keterangan sebuah isian; atribut for = id input pasangannya</td>
+      <td>&lt;label for="nama"&gt;Nama:&lt;/label&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;input&gt;</td>
+      <td>Kotak isian; type menentukan jenisnya (text, number, date, email, password)</td>
+      <td>&lt;input type="number" id="jumlah" name="jumlah"&gt;</td>
+    </tr>
+    <tr>
+      <td>&lt;select&gt; + &lt;option&gt;</td>
+      <td>Daftar pilihan (dropdown); setiap pilihan ditulis dengan &lt;option&gt;</td>
+      <td>&lt;select&gt;&lt;option value="a"&gt;Pilihan A&lt;/option&gt;&lt;/select&gt;</td>
+    </tr>
+  </table>
+
+  <p>Dua tag form lain yang dipakai di contoh form di atas:
+    <strong>&lt;textarea&gt;</strong> (kotak teks banyak baris, untuk catatan)
+    dan <strong>&lt;button type="submit"&gt;</strong> (tombol kirim form).
+  </p>
+
+  <!-- ============================================================
+       5 TANTANGAN KODE — kerjakan di bawah ini.
+       Solusi TIDAK ada di file ini; Juno menyimpannya terpisah dan
+       akan membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Lengkapi bagian yang kosong (tanda .......) supaya menjadi
+       kerangka halaman semantik yang benar, lalu buka di Live Server.
+       (Tulis jawabanmu di bawah baris ini, sebagai komentar boleh,
+       atau langsung ganti kode contohnya.)
+       <.......>
+         <h1>.......</h1>
+         <.......>
+           <a href="#.......">.......</a>
+         </.......>
+       </.......>
+       <.......>
+         <.......>
+           <h2>.......</h2>
+           <p>.......</p>
+         </.......>
+       </.......>
+       <.......>
+         <p>.......</p>
+       </.......>
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Kode form di bawah ini punya 4 kesalahan. Temukan dan perbaiki
+       langsung di sini (hapus komentarnya, tulis versi yang benar):
+
+       <form>
+         <label for="nama">Nama barang:</label>
+         <input type="text" id="namabarang" name="nama">
+         <label for="harga">Harga:</label>
+         <input type="text" id="harga" name="harga">
+         <label>Kategori:</label>
+         <select id="kategori" name="kategori">
+           <option>Makanan</option>
+           <option>Transportasi</option>
+         </select>
+         <button>Kirim</button>
+       </form>
+
+       Petunjuk: (1) pasangan label-input yang tidak cocok,
+       (2) type input yang kurang tepat untuk harga,
+       (3) satu label yang belum terhubung ke inputnya,
+       (4) satu atribut kecil pada tombol supaya jelas ia tombol kirim.
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol
+       Buat bagian <section> baru di bawah ini (hapus komentar, tulis
+       kode HTML sungguhan) berisi form "Catat Pengeluaran":
+       - <h2> berjudul "Catat Pengeluaran"
+       - <form> dengan:
+         * label + input text untuk "Nama pengeluaran"
+         * label + input number untuk "Jumlah (Rp)"
+         * label + select "Kategori" berisi 3 option:
+           Makanan, Transportasi, Lainnya
+         * label + input date untuk "Tanggal"
+         * <button type="submit"> dengan teks "Simpan"
+       Pastikan setiap label terhubung ke inputnya (for = id).
+  -->
+
+  <!-- TANTANGAN 4 — Ubah nilai
+       Ubah kode contoh form di atas (bagian "Tambah Transaksi"):
+       a. Tambahkan satu <option> baru di <select> "Tipe":
+          "Tabungan" (value="tabung").
+       b. Ganti placeholder input "keterangan" menjadi contoh yang
+          lebih dekat dengan keseharianmu.
+       c. Tambahkan atribut required pada input "jumlah", supaya form
+          tidak bisa dikirim kalau jumlahnya kosong.
+       d. Ganti teks tombol "Simpan Transaksi" menjadi versimu.
+       Simpan, lalu coba kirim form kosong di browser dan lihat apa
+       yang terjadi (form belum tersimpan ke mana-mana — itu normal,
+       JavaScript-nya menyusul di Hari 25).
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar):
+       a. Apa bedanya <div> dengan <section>? Kapan memakai yang mana?
+       b. Apa yang terjadi kalau for pada <label> tidak sama dengan
+          id pada <input>-nya? Apakah form-nya rusak?
+       c. Kenapa untuk "Jumlah (Rp)" lebih baik memakai
+          type="number" daripada type="text"? Apa yang berubah di
+          browser (coba ketik huruf di kotak number!)?
+       d. Kenapa satu halaman sebaiknya hanya punya SATU <main>?
+          Bagaimana kalau ada dua?
+  -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Formulir Catat Uang Harian"
+       Buat file BARU bernama catat-uang.html di folder ini, berisi
+       halaman lengkap dengan struktur semantik:
+       - <header> dengan <h1> "Catat Uang Harian" + <nav> berisi 2
+         tautan (ke #form dan #daftar)
+       - <main> berisi:
+         * <section id="form"> dengan <form> untuk mencatat satu
+           transaksi: nama, jumlah (number), tipe (select:
+           Pemasukan / Pengeluaran), kategori (select: Makanan,
+           Transportasi, Jualan, Lainnya), tanggal (date), catatan
+           (textarea), dan tombol Simpan
+         * <section id="daftar"> dengan <h2> "Transaksi Hari Ini"
+           dan daftar <ul> berisi 3 contoh transaksi dari
+           keseharianmu (misalnya: jualan kopi, beli bensin,
+           uang jajan)
+       - <footer> dengan namamu dan tahun 2026
+       Ini latihan langsung menuju Aplikasi Pencatat Keuangan —
+       proyek akhir kita di Hari 43–56!
+       ============================================================ -->
+
+</body>
+</html>
