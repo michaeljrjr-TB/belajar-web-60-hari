@@ -1,0 +1,108 @@
+/* ===============================================================
+   HARI 3 — CSS DASAR (file style.css)
+   File ini terhubung ke index.html lewat baris:
+     <link rel="stylesheet" href="style.css">
+   Setiap aturan berbentuk:  selector { properti: nilai; }
+   Komentar di CSS ditulis seperti ini: diawali garis miring
+   bintang, diakhiri bintang garis miring.
+   =============================================================== */
+
+/* --- Selector TAG: mengatur semua <body> -----------------------
+   font-family di body diwarisi hampir semua teks di halaman,
+   jadi cukup ditulis sekali di sini. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf6ec;
+  color: #333333;
+  margin: 24px;
+}
+
+/* --- Selector ID: hanya elemen id="judul-utama" ----------------
+   Id hanya boleh dipakai SATU elemen per halaman. */
+#judul-utama {
+  color: darkgreen;
+  font-size: 32px;
+}
+
+/* --- TANTANGAN 1 — lengkapi aturan ini -------------------------
+   Teks tagline di bawah judul. Isi tiga baris yang kosong:
+   warna gray, ukuran 18px, dan miring. */
+.tagline {
+  /* color: ......; */
+  /* font-size: ......; */
+  /* font-style: ......; */
+}
+
+/* --- Selector TAG: semua <h2> ---------------------------------- */
+h2 {
+  color: #555555;
+  font-size: 20px;
+}
+
+/* --- Selector CLASS: semua elemen class="kartu" ----------------
+   Inilah BOX MODEL beraksi:
+     padding = ruang di DALAM kotak (isi tidak menempel tepi)
+     border  = garis tepi kotak
+     margin  = ruang di LUAR kotak (jarak ke kartu tetangga) */
+.kartu {
+  background-color: white;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  margin: 16px 0;
+}
+
+/* --- Class untuk angka uang ------------------------------------
+   .masuk = hijau (uang masuk), .keluar = merah (uang keluar).
+   Class bisa dipakai berkali-kali di banyak elemen. */
+.masuk {
+  color: green;
+  font-weight: bold;
+}
+
+.keluar {
+  color: crimson;
+  font-weight: bold;
+}
+
+/* --- Tabel sintaks target -------------------------------------- */
+table {
+  background-color: white;
+  border: 1px solid #cccccc;
+}
+
+th {
+  background-color: darkgreen;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background-color: #f0ead6;
+  padding: 2px 4px;
+}
+
+/* --- Kaki halaman ---------------------------------------------- */
+footer {
+  color: gray;
+  font-size: 14px;
+  margin-top: 32px;
+}
+
+/* ===============================================================
+   TANTANGAN 2 — tulis versi yang BENAR dari aturan rusak ini
+   (lihat index.html untuk kode rusaknya dan petunjuknya):
+
+
+   =============================================================== */
+
+/* ===============================================================
+   TANTANGAN 3b — tulis aturan #target di bawah ini:
+
+
+   =============================================================== */

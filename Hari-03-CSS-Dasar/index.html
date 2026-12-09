@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 3 — CSS DASAR
+  Roadmap: Minggu 1, Hari 3 — "CSS Dasar"
+  Target hari ini: selector (tag, class, id), warna, font,
+  box model (margin, padding, border), menghubungkan file CSS.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-03-CSS-Dasar" ini di VS Code
+     (File > Open Folder...). Ada DUA file hari ini:
+       - index.html  (struktur halaman — yang sedang kamu baca)
+       - style.css   (tampilan halaman — file baru hari ini!)
+  2. Klik kanan file index.html ini > "Open with Live Server".
+     Halaman hari ini sudah berwarna — itu kerja style.css.
+  3. Kerjakan 5 TANTANGAN di bagian bawah file ini. Sebagian
+     tantangan dikerjakan di style.css, sebagian di sini.
+     Simpan file (Ctrl+S), Live Server akan memuat ulang sendiri.
+  4. Kalau sudah selesai (atau mentok dan butuh bantuan), balas
+     lewat WhatsApp. Buck akan memeriksa kodemu dan memberi
+     koreksi lembut. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — HTML itu kerangka, CSS itu cat & dekorasinya
+---------------------------------------------------------------------
+  Dua hari kemarin kita membangun kerangka rumah (HTML): ruangan
+  bernama header, main, section, footer, lengkap dengan formulir.
+  Hari ini kita mengecat dan mendekorasinya. Itulah CSS
+  (Cascading Style Sheets): bahasa untuk mengatur TAMPILAN —
+  warna, huruf, jarak, dan garis tepi.
+
+  CSS ditulis di file terpisah bernama style.css, lalu
+  DIHUBUNGKAN ke HTML lewat satu baris di dalam <head>:
+
+    <link rel="stylesheet" href="style.css">
+
+  Satu file CSS bisa dipakai banyak halaman sekaligus. Ganti satu
+  warna di style.css, semua halaman yang terhubung ikut berubah.
+  Rapi, kan?
+
+  Aturan CSS selalu berbentuk seperti ini:
+
+    selector {
+      properti: nilai;
+    }
+
+  - SELECTOR = "siapa yang mau diubah?" Ada tiga jenis dasar:
+      h1        -> selector TAG: semua elemen <h1>
+      .kartu    -> selector CLASS: semua elemen class="kartu"
+                   (titik di depan, bisa dipakai berkali-kali)
+      #judul    -> selector ID: elemen id="judul" saja
+                   (pagar di depan, hanya SATU per halaman)
+  - PROPERTI = "apa yang diubah?" (color, font-size, margin, ...)
+  - NILAI = "diubah jadi apa?" (darkgreen, 20px, 16px, ...)
+  - Setiap aturan properti diakhiri titik koma (;).
+
+  BOX MODEL — setiap elemen HTML sebenarnya adalah sebuah KOTAK
+  dengan empat lapisan, dari dalam ke luar:
+      isi (teks/gambar)
+      padding  = ruang di DALAM kotak, antara isi dan garis tepi
+                 (seperti busa di dalam paket)
+      border   = garis tepi kotak
+      margin   = ruang di LUAR kotak, jarak ke kotak tetangga
+                 (seperti jarak antar rumah)
+  Hampir semua urusan "kok tampilannya sempit / terlalu rapat"
+  jawabannya ada di padding dan margin.
+
+  Buka style.css sekarang dan cocokkan setiap aturan di sana
+  dengan tampilan halamannya. Itulah contoh hidup hari ini.
+
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 baris)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai semuanya di tantangan.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hari 3 — CSS Dasar | Belajar Web Michael</title>
+  <!-- Baris inilah yang menghubungkan file CSS ke halaman ini.
+       Coba hapus baris ini, simpan, dan lihat halamannya jadi
+       polos lagi — lalu kembalikan. Itu Tantangan 5a! -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CONTOH: halaman "Catatan Keuangan Harian" dari Hari 2,
+       sekarang sudah dicat dengan CSS. Perhatikan class dan id
+       pada elemen-elemen di bawah, lalu cari selector-nya di
+       style.css.
+       ============================================================ -->
+
+  <header>
+    <h1 id="judul-utama">Catatan Keuangan Harian</h1>
+    <p class="tagline">Catat pemasukan dan pengeluaranmu, sedikit demi sedikit.</p>
+    <nav>
+      <a href="#ringkasan">Ringkasan</a> |
+      <a href="#tips">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="ringkasan" class="kartu">
+      <h2>Ringkasan Hari Ini</h2>
+      <p>Pemasukan: <span class="masuk">Rp150.000</span></p>
+      <p>Pengeluaran: <span class="keluar">Rp45.000</span></p>
+      <p>Sisa hari ini: <strong>Rp105.000</strong></p>
+    </section>
+
+    <section class="kartu">
+      <h2>Transaksi Terakhir</h2>
+      <ul>
+        <li>Jualan kopi pagi — <span class="masuk">+Rp75.000</span></li>
+        <li>Beli bensin — <span class="keluar">-Rp30.000</span></li>
+        <li>Uang jajan — <span class="keluar">-Rp15.000</span></li>
+      </ul>
+    </section>
+
+    <section id="tips" class="kartu">
+      <h2>Tips Hari Ini</h2>
+      <ul>
+        <li>Selector <code>.kartu</code> mengecat ketiga kotak ini sekaligus.</li>
+        <li><code>padding</code> membuat teks tidak menempel ke garis tepi.</li>
+        <li><code>margin</code> memberi jarak antar kotak.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 3</p>
+    <p><a href="https://developer.mozilla.org/id/docs/Web/CSS">MDN Web Docs — CSS</a></p>
+  </footer>
+
+  <h2>Tabel Sintaks Target Hari Ini</h2>
+  <table>
+    <tr>
+      <th>Sintaks</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>&lt;link rel="stylesheet" href="style.css"&gt;</td>
+      <td>Menghubungkan file CSS ke halaman HTML (di dalam &lt;head&gt;)</td>
+      <td>&lt;link rel="stylesheet" href="style.css"&gt;</td>
+    </tr>
+    <tr>
+      <td>selector tag</td>
+      <td>Mengatur SEMUA elemen dengan tag itu</td>
+      <td>p { color: gray; }</td>
+    </tr>
+    <tr>
+      <td>selector .class</td>
+      <td>Mengatur semua elemen dengan class itu (titik di depan, boleh banyak)</td>
+      <td>.kartu { padding: 16px; }</td>
+    </tr>
+    <tr>
+      <td>selector #id</td>
+      <td>Mengatur satu elemen dengan id itu (pagar di depan, hanya satu)</td>
+      <td>#judul-utama { color: darkgreen; }</td>
+    </tr>
+    <tr>
+      <td>color</td>
+      <td>Warna TEKS</td>
+      <td>color: darkgreen;</td>
+    </tr>
+    <tr>
+      <td>background-color</td>
+      <td>Warna LATAR elemen</td>
+      <td>background-color: #fff8e7;</td>
+    </tr>
+    <tr>
+      <td>font-family / font-size</td>
+      <td>Jenis huruf (tulis beberapa sebagai cadangan) / ukuran huruf</td>
+      <td>font-family: Arial, sans-serif; font-size: 20px;</td>
+    </tr>
+    <tr>
+      <td>padding</td>
+      <td>Ruang di DALAM kotak, antara isi dan garis tepi</td>
+      <td>padding: 16px;</td>
+    </tr>
+    <tr>
+      <td>margin</td>
+      <td>Ruang di LUAR kotak, jarak ke elemen tetangga</td>
+      <td>margin: 16px;</td>
+    </tr>
+    <tr>
+      <td>border</td>
+      <td>Garis tepi kotak: ketebalan, gaya, warna</td>
+      <td>border: 2px solid darkgreen;</td>
+    </tr>
+  </table>
+
+  <p>Warna bisa ditulis dengan nama (<code>darkgreen</code>, <code>crimson</code>,
+    <code>gray</code>) atau kode heksadesimal (<code>#fff8e7</code>). Keduanya sah —
+    pilih yang paling mudah kamu ingat dulu.</p>
+
+  <!-- ============================================================
+       5 TANTANGAN KODE — kerjakan di bawah ini / di style.css.
+       Solusi TIDAK ada di file ini; Buck menyimpannya terpisah dan
+       akan membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Di style.css ada aturan .tagline yang belum lengkap
+       (ditandai "TANTANGAN 1"). Lengkapi supaya teks tagline:
+       - berwarna gray
+       - ukuran hurufnya 18px
+       - miring (petunjuk: font-style: italic;)
+       Simpan, lalu periksa tampilannya di browser.
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Aturan CSS di bawah ini punya 3 kesalahan, jadi tidak
+       bekerja sama sekali. Temukan, lalu tulis versi benarnya
+       di style.css (bagian "TANTANGAN 2"):
+
+       kartu {
+         background-color = lightyellow
+         padding 20px;
+         border: 1px solid gold
+       }
+
+       Petunjuk: (1) selector-nya kurang satu tanda,
+       (2) tanda antara properti dan nilai salah,
+       (3) ada titik koma yang hilang — cari dua tempat!
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol
+       a. Di file ini, tambahkan section baru di dalam <main>
+          (setelah section "Tips Hari Ini") dengan class="kartu"
+          dan id="target", berisi:
+            <h2>Target Bulan Ini</h2>
+            <p>Menabung Rp500.000 untuk ... (isi sendiri)</p>
+       b. Di style.css, tulis aturan BARU untuk #target:
+            background-color: #e8f5e9;   (hijau sangat muda)
+            border: 2px solid darkgreen;
+          Perhatikan: section ini tetap dapat padding & margin
+          dari .kartu, PLUS warna khusus dari #target. Itulah
+          gunanya class dan id dipakai bersamaan.
+  -->
+
+  <!-- TANTANGAN 4 — Ubah tampilan
+       Ubah style.css contoh di atas, satu per satu, simpan dan
+       amati setiap perubahan sebelum lanjut:
+       a. Ganti warna latar body menjadi warna favoritmu.
+       b. Perbesar padding .kartu dari 16px menjadi 32px.
+          Apa yang berubah: ruang di dalam atau di luar kotak?
+       c. Ganti margin .kartu menjadi 8px, lalu 40px.
+          Bandingkan jarak antar kartunya.
+       d. Ganti font-family body menjadi Georgia, serif.
+          Terasa bedanya? Kembalikan ke yang paling kamu suka.
+       e. Buat h2 berwarna darkgreen dan font-size 24px
+          (aturan h2 sudah ada di style.css — ubah di sana).
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar
+       di sini):
+       a. Apa yang terjadi kalau baris <link rel="stylesheet">
+          dihapus? Apakah isi halamannya hilang? (Coba dulu,
+          lalu kembalikan barisnya!)
+       b. Apa bedanya selector .kartu dan #judul-utama?
+          Kapan memakai class, kapan memakai id?
+       c. Jelaskan beda padding dan margin dengan contoh
+          kotak paket atau rumah.
+       d. Kalau sebuah <p class="masuk"> diatur oleh aturan
+          p { color: gray; } DAN .masuk { color: green; },
+          warna apa yang menang? Kenapa menurutmu?
+          (Petunjuk: lihat contoh "Pemasukan" di atas.)
+  -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Cat Halaman Catat Uangmu"
+       Kemarin (Hari 2) mini-proyekmu adalah file catat-uang.html.
+       Hari ini beri dia cat:
+       1. Salin file style.css ini ke folder Hari 2, ATAU buat
+          file style.css baru di folder Hari 2 — pilihanmu.
+       2. Hubungkan dengan <link rel="stylesheet" href="style.css">
+          di dalam <head> catat-uang.html.
+       3. Beri tampilan versimu sendiri, minimal:
+          - warna latar body + font-family pilihanmu
+          - header dengan background-color dan color kontras
+          - satu class (misalnya .kotak) dengan padding, margin,
+            dan border, dipakai di minimal dua section
+          - warna berbeda untuk pemasukan (hijau) dan
+            pengeluaran (merah)
+       Tidak harus cantik — harus PUNYAMU. Besok (Hari 4) kita
+       belajar Flexbox untuk menata letaknya.
+       ============================================================ -->
+
+</body>
+</html>
