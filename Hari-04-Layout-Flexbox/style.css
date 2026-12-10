@@ -1,0 +1,163 @@
+/* ===============================================================
+   HARI 4 — LAYOUT DENGAN FLEXBOX (file style.css)
+   Hari ini fokusnya MENATA LETAK: navbar dan deretan kartu.
+   Ingat: Flexbox dihidupkan dari CONTAINER (wadahnya), lalu
+   anak-anaknya (item) yang berderet.
+   =============================================================== */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf6ec;
+  color: #333333;
+  margin: 0;
+  padding: 0 24px 24px;
+}
+
+/* --- CONTOH 1: NAVBAR ------------------------------------------
+   .navbar adalah container flex. Dua itemnya: .logo dan .menu.
+   space-between mendorong logo ke ujung kiri dan menu ke ujung
+   kanan. align-items: center membuat keduanya sejajar di tengah
+   secara vertikal, walau tinggi teksnya berbeda. */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: darkgreen;
+  color: white;
+  padding: 14px 20px;
+  margin: 0 -24px 24px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* --- TANTANGAN 1 — lengkapi aturan ini -------------------------
+   Menu di kanan navbar berisi tiga tautan. Isi tiga baris yang
+   kosong supaya tautan berderet menyamping, berjarak 20px, dan
+   sejajar di tengah secara vertikal. */
+.menu {
+  /* display: ......; */
+  /* gap: ......; */
+  /* align-items: ......; */
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+h2 {
+  color: darkgreen;
+  font-size: 22px;
+}
+
+/* --- CONTOH 2: DERETAN KARTU -----------------------------------
+   .baris-kartu adalah container flex untuk tiga kartu ringkasan.
+   gap memberi jarak 16px di setiap sela antar kartu — tanpa
+   perlu margin di masing-masing kartu. */
+.baris-kartu {
+  display: flex;
+  gap: 16px;
+}
+
+/* flex: 1 ditulis pada ITEM, bukan container. Artinya tiap kartu
+   mengambil sisa ruang dan membaginya rata, jadi ketiganya sama
+   lebar dan barisan terisi penuh. */
+.kartu-ringkas {
+  flex: 1;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.kartu-ringkas h3 {
+  margin-top: 0;
+  color: #555555;
+  font-size: 16px;
+}
+
+.kartu-ringkas p {
+  font-size: 20px;
+  margin-bottom: 0;
+}
+
+.masuk {
+  color: green;
+  font-weight: bold;
+}
+
+.keluar {
+  color: crimson;
+  font-weight: bold;
+}
+
+/* --- Kotak bagian biasa (dari Hari 3) -------------------------- */
+.kotak {
+  background-color: white;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  margin: 16px 0;
+}
+
+/* Label kategori: tampilannya sudah disiapkan, tapi wadahnya
+   (.baris-kategori) BELUM flex — itu Tantangan 3. Selama belum
+   dikerjakan, label menumpuk ke bawah. */
+.label-kategori {
+  display: inline-block;
+  background-color: #e8f5e9;
+  border: 1px solid darkgreen;
+  border-radius: 16px;
+  padding: 6px 14px;
+  margin: 4px 0;
+}
+
+/* --- Tabel sintaks target -------------------------------------- */
+table {
+  background-color: white;
+  border: 1px solid #cccccc;
+}
+
+th {
+  background-color: darkgreen;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background-color: #f0ead6;
+  padding: 2px 4px;
+}
+
+footer {
+  color: gray;
+  font-size: 14px;
+  margin-top: 32px;
+}
+
+/* ===============================================================
+   TANTANGAN 2 — tulis versi yang BENAR dari aturan rusak ini
+   (lihat index.html untuk kode rusaknya dan petunjuknya).
+   Catatan: aturan yang benar untuk .baris-kartu sebenarnya
+   sudah ada di contoh di atas — tantangan ini melatih matamu
+   menemukan kesalahan, jadi tulis ulang versi benarnya di sini:
+
+
+   =============================================================== */
+
+/* ===============================================================
+   TANTANGAN 3 — tulis aturan .baris-kategori di bawah ini
+   (berderet menyamping, gap 10px, turun baris bila tidak muat,
+   berkumpul di tengah):
+
+
+   =============================================================== */

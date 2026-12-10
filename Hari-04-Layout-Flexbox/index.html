@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 4 — LAYOUT DENGAN FLEXBOX
+  Roadmap: Minggu 1, Hari 4 — "Layout dengan Flexbox"
+  Target hari ini: display: flex, justify-content, align-items,
+  gap; membuat navbar dan deretan kartu.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-04-Layout-Flexbox" ini di VS Code
+     (File > Open Folder...). Ada DUA file hari ini:
+       - index.html  (struktur halaman — yang sedang kamu baca)
+       - style.css   (tampilan + aturan Flexbox hari ini)
+  2. Klik kanan file index.html ini > "Open with Live Server".
+     Perhatikan navbar di paling atas dan tiga kartu ringkasan
+     yang berderet menyamping — itu kerja Flexbox.
+  3. Kerjakan 5 TANTANGAN di bagian bawah file ini. Sebagian
+     dikerjakan di style.css, sebagian di sini. Simpan file
+     (Ctrl+S), Live Server akan memuat ulang sendiri. Kecilkan
+     dan besarkan jendela browser untuk melihat perilakunya.
+  4. Kalau sudah selesai (atau mentok dan butuh bantuan), balas
+     lewat WhatsApp. Buck akan memeriksa kodemu dan memberi
+     koreksi lembut. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Flexbox itu mengatur barisan, seperti mengatur
+  kursi di teras rumah
+---------------------------------------------------------------------
+  Kemarin (Hari 3) kita mengecat kotak-kotak. Tapi kotak-kotak
+  itu masih menumpuk ke bawah, satu per satu, seperti bawaan
+  HTML. Hari ini kita belajar MENATA LETAKNYA: bagaimana membuat
+  beberapa kotak berderet menyamping dengan jarak yang rapi.
+  Alatnya bernama Flexbox.
+
+  Bayangkan kamu menata kursi di teras untuk tamu. Kamu memilih
+  satu area teras (wadahnya), lalu kursi-kursi di dalamnya bisa:
+  - berderet menyamping atau menurun,
+  - merapat ke kiri, ke tengah, atau menyebar rata,
+  - sejajar di atas, di tengah, atau di bawah,
+  - diberi jarak antar kursi yang sama besar.
+
+  Di CSS, wadah itu disebut CONTAINER dan isi di dalamnya
+  disebut ITEM. Flexbox dihidupkan dari container-nya:
+
+    .navbar {
+      display: flex;   <- "anak-anakku, berderetlah menyamping!"
+    }
+
+  Setelah itu, tiga properti utama mengatur barisannya:
+
+  1. justify-content = sebaran item SEPANJANG arah barisan
+     (kalau barisan menyamping, ini arah kiri-kanan):
+       flex-start     -> merapat ke awal (kiri)
+       center         -> berkumpul di tengah
+       flex-end       -> merapat ke akhir (kanan)
+       space-between  -> menyebar: item pertama di ujung kiri,
+                         item terakhir di ujung kanan, sisanya
+                         rata di antaranya (ini yang dipakai
+                         navbar: logo di kiri, menu di kanan)
+       space-around   -> menyebar dengan ruang di sekeliling
+                         tiap item
+
+  2. align-items = posisi item MELINTANG arah barisan
+     (kalau barisan menyamping, ini arah atas-bawah):
+       flex-start  -> sejajar di atas
+       center      -> sejajar di tengah (paling sering dipakai)
+       flex-end    -> sejajar di bawah
+       stretch     -> item meregang setinggi container (bawaan)
+
+  3. gap = jarak antar item, sama besar di semua sela:
+       gap: 16px;  -> setiap sela antar item berjarak 16px
+     Dulu orang memakai margin di tiap item; gap jauh lebih rapi
+     karena tidak ada jarak berlebih di ujung-ujungnya.
+
+  Dua properti pendukung yang juga kamu pakai hari ini:
+  - flex-direction: row (menyamping, bawaan) atau column
+    (menurun). Kalau column, arah justify dan align BERTUKAR
+    peran: justify jadi atas-bawah, align jadi kiri-kanan.
+  - flex-wrap: wrap membuat item yang tidak muat TURUN ke baris
+    berikutnya, bukannya terjepit. Penting untuk layar kecil.
+  - flex: 1 pada ITEM (bukan container) artinya "ambil sisa
+    ruang yang ada, bagi rata dengan saudaramu". Tiga kartu
+    dengan flex: 1 akan sama lebar dan memenuhi barisan.
+
+  Buka style.css sekarang dan cocokkan aturan .navbar dan
+  .baris-kartu dengan tampilannya. Itulah contoh hidup hari ini:
+  navbar memakai space-between, kartu memakai gap + flex: 1.
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (9 baris)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai semuanya di tantangan.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hari 4 — Layout Flexbox | Belajar Web Michael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       CONTOH 1: NAVBAR dengan Flexbox.
+       <header class="navbar"> adalah CONTAINER-nya, dua anaknya
+       (judul aplikasi dan <nav>) adalah ITEM. justify-content:
+       space-between mendorong judul ke kiri dan menu ke kanan.
+       Menu di dalam <nav class="menu"> juga flex, supaya tiga
+       tautannya berderet dengan gap yang rapi.
+       ============================================================ -->
+  <header class="navbar">
+    <div class="logo">💰 Catat Uang</div>
+    <nav class="menu">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#transaksi">Transaksi</a>
+      <a href="#kategori">Kategori</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         CONTOH 2: DERETAN KARTU dengan Flexbox.
+         <section class="baris-kartu"> adalah container, tiga
+         <article class="kartu-ringkas"> adalah item. gap memberi
+         jarak antar kartu, flex: 1 membuat ketiganya sama lebar.
+         ========================================================== -->
+    <section id="ringkasan">
+      <h2>Ringkasan Bulan Ini</h2>
+      <div class="baris-kartu">
+        <article class="kartu-ringkas">
+          <h3>Pemasukan</h3>
+          <p class="masuk">Rp1.500.000</p>
+        </article>
+        <article class="kartu-ringkas">
+          <h3>Pengeluaran</h3>
+          <p class="keluar">Rp925.000</p>
+        </article>
+        <article class="kartu-ringkas">
+          <h3>Sisa Saldo</h3>
+          <p><strong>Rp575.000</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="transaksi" class="kotak">
+      <h2>Transaksi Terakhir</h2>
+      <ul>
+        <li>Jualan kopi pagi — <span class="masuk">+Rp75.000</span></li>
+        <li>Beli bensin — <span class="keluar">-Rp30.000</span></li>
+        <li>Belanja dapur — <span class="keluar">-Rp85.000</span></li>
+      </ul>
+    </section>
+
+    <!-- ==========================================================
+         Bagian ini dipakai TANTANGAN 3. Untuk sekarang label
+         kategorinya masih menumpuk ke bawah — tugasmu membuatnya
+         berderet menyamping dan turun baris bila tidak muat.
+         ========================================================== -->
+    <section id="kategori" class="kotak">
+      <h2>Kategori Pengeluaran</h2>
+      <div class="baris-kategori">
+        <span class="label-kategori">Makanan</span>
+        <span class="label-kategori">Transportasi</span>
+        <span class="label-kategori">Belanja</span>
+        <span class="label-kategori">Tagihan</span>
+        <span class="label-kategori">Kesehatan</span>
+        <span class="label-kategori">Lainnya</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 4</p>
+    <p><a href="https://developer.mozilla.org/id/docs/Web/CSS/CSS_flexible_box_layout">MDN Web Docs — Flexbox</a></p>
+  </footer>
+
+  <h2>Tabel Sintaks Target Hari Ini</h2>
+  <table>
+    <tr>
+      <th>Sintaks</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>display: flex</td>
+      <td>Menghidupkan Flexbox pada container; anak-anaknya berderet menyamping</td>
+      <td>.navbar { display: flex; }</td>
+    </tr>
+    <tr>
+      <td>flex-direction</td>
+      <td>Arah barisan: row (menyamping, bawaan) atau column (menurun)</td>
+      <td>flex-direction: column;</td>
+    </tr>
+    <tr>
+      <td>justify-content</td>
+      <td>Sebaran item sepanjang arah barisan (kiri-kanan bila row)</td>
+      <td>justify-content: space-between;</td>
+    </tr>
+    <tr>
+      <td>align-items</td>
+      <td>Posisi item melintang arah barisan (atas-bawah bila row)</td>
+      <td>align-items: center;</td>
+    </tr>
+    <tr>
+      <td>gap</td>
+      <td>Jarak antar item, sama besar di setiap sela</td>
+      <td>gap: 16px;</td>
+    </tr>
+    <tr>
+      <td>flex-wrap: wrap</td>
+      <td>Item yang tidak muat turun ke baris berikutnya</td>
+      <td>flex-wrap: wrap;</td>
+    </tr>
+    <tr>
+      <td>flex: 1 (pada item)</td>
+      <td>Item mengambil sisa ruang, dibagi rata dengan item lain yang juga flex: 1</td>
+      <td>.kartu-ringkas { flex: 1; }</td>
+    </tr>
+    <tr>
+      <td>justify-content: center</td>
+      <td>Semua item berkumpul di tengah barisan</td>
+      <td>justify-content: center;</td>
+    </tr>
+    <tr>
+      <td>justify-content: space-between</td>
+      <td>Item pertama di ujung awal, terakhir di ujung akhir, sisanya rata di antaranya</td>
+      <td>justify-content: space-between;</td>
+    </tr>
+  </table>
+
+  <p>Ingat pasangan ini: <code>justify-content</code> mengatur arah
+    barisan, <code>align-items</code> mengatur arah melintangnya.
+    Kalau <code>flex-direction</code> diganti <code>column</code>,
+    kedua arah itu bertukar peran.</p>
+
+  <!-- ============================================================
+       5 TANTANGAN KODE — kerjakan di bawah ini / di style.css.
+       Solusi TIDAK ada di file ini; Buck menyimpannya terpisah dan
+       akan membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Di style.css ada aturan .menu yang belum lengkap
+       (ditandai "TANTANGAN 1"). Menu itu berisi tiga tautan
+       (Ringkasan, Transaksi, Kategori). Lengkapi supaya:
+       - ketiga tautan berderet menyamping (hidupkan Flexbox)
+       - jarak antar tautan 20px
+       - tautan sejajar di tengah secara vertikal
+       Simpan, lalu periksa navbar di bagian atas halaman.
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Aturan CSS di bawah ini punya 4 kesalahan, jadi deretan
+       kartunya tidak tertata sama sekali. Temukan, lalu tulis
+       versi benarnya di style.css (bagian "TANTANGAN 2"):
+
+       baris-kartu {
+         display: flexbox;
+         justify-content: space between;
+         align-items: middle;
+         gap 16px;
+       }
+
+       Petunjuk: (1) selector-nya kurang satu tanda,
+       (2) nilai display bukan kata yang dikenal CSS,
+       (3) nilai justify-content ditulis dengan tanda hubung,
+       bukan spasi, (4) nilai align-items untuk tengah bukan
+       "middle", dan ada satu tanda titik dua yang hilang.
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol
+       Di bagian "Kategori Pengeluaran" di atas, enam label
+       kategori masih menumpuk ke bawah. Di style.css (bagian
+       "TANTANGAN 3"), tulis aturan BARU untuk .baris-kategori
+       supaya:
+       - label berderet menyamping (Flexbox)
+       - jarak antar label 10px
+       - label yang tidak muat turun ke baris berikutnya
+         (petunjuk: flex-wrap)
+       - barisannya berkumpul di tengah (petunjuk: justify)
+       Setelah itu kecilkan jendela browser pelan-pelan dan
+       amati label turun baris satu per satu. Itulah wrap!
+  -->
+
+  <!-- TANTANGAN 4 — Ubah tampilan
+       Ubah style.css contoh di atas, satu per satu, simpan dan
+       amati setiap perubahan sebelum lanjut:
+       a. Pada .navbar, ganti justify-content: space-between
+          menjadi center, lalu flex-end. Ke mana logo dan menu
+          berpindah? Kembalikan ke space-between.
+       b. Pada .baris-kartu, ganti gap: 16px menjadi 4px, lalu
+          40px. Bandingkan jarak antar kartunya.
+       c. Pada .baris-kartu, tambahkan flex-direction: column.
+          Kartu sekarang menumpuk menurun — mirip tampilan
+          sebelum Flexbox, tapi jaraknya tetap rapi karena gap.
+          Hapus lagi baris itu setelah mengamati.
+       d. Pada .kartu-ringkas, hapus flex: 1. Apa yang terjadi
+          pada lebar ketiga kartu? Kembalikan flex: 1.
+       e. Pada .navbar, ganti align-items: center menjadi
+          flex-start, lalu flex-end. Perhatikan posisi vertikal
+          logo dan menu.
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar
+       di sini):
+       a. Apa bedanya justify-content dan align-items?
+          Bayangkan barisan kursi di teras.
+       b. Kenapa navbar cocok memakai space-between, sedangkan
+          deretan label kategori cocok memakai center?
+       c. Kalau display: flex dihapus dari .baris-kartu,
+          apa yang terjadi pada tiga kartu ringkasan?
+          (Coba dulu, lalu kembalikan!)
+       d. Tiga kartu sama-sama flex: 1. Kalau kartu pertama
+          diganti flex: 2 sedangkan dua lainnya tetap flex: 1,
+          kartu mana yang paling lebar, dan kira-kira berapa
+          kali lipat dibanding yang lain? (Coba dan buktikan.)
+  -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Tata Ulang Halaman Catat Uangmu"
+       Kemarin (Hari 3) mini-proyekmu memberi cat pada
+       catat-uang.html. Hari ini tata letaknya dengan Flexbox:
+       1. Buat navbar di bagian atas halamanmu: nama aplikasi
+          di kiri, tautan menu (minimal dua) di kanan.
+          Pakai display: flex + justify-content: space-between
+          + align-items: center, dan beri menu gap secukupnya.
+       2. Buat deretan kartu ringkasan versimu sendiri, minimal
+          tiga kartu (misalnya Pemasukan, Pengeluaran, Sisa)
+          yang berderet menyamping dengan gap, masing-masing
+          flex: 1 supaya sama lebar.
+       3. Bonus bila sempat: tambahkan flex-wrap: wrap pada
+          deretan kartu, lalu kecilkan jendela browser dan
+          lihat kartunya turun baris dengan rapi.
+       Besok (Hari 5) kita belajar Grid & responsive — cara lain
+       menata letak yang lebih cocok untuk tampilan dua dimensi
+       dan layar HP.
+       ============================================================ -->
+
+</body>
+</html>
