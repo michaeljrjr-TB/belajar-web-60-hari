@@ -1,0 +1,198 @@
+/* ===============================================================
+   HARI 5 — CSS GRID & RESPONSIVE (file style.css)
+   Hari ini fokusnya MENATA PETAK (dua dimensi: baris + kolom)
+   dan membuat halaman LENTUR di layar HP.
+   Ingat: Grid dihidupkan dari CONTAINER (wadahnya), lalu
+   grid-template-columns menentukan kolomnya, fr membagi ruang.
+   =============================================================== */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf6ec;
+  color: #333333;
+  margin: 0;
+  padding: 0 24px 24px;
+}
+
+/* --- NAVBAR (dari Hari 4, masih Flexbox — barisan kecil) ------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: darkgreen;
+  color: white;
+  padding: 14px 20px;
+  margin: 0 -24px 24px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+h2 {
+  color: darkgreen;
+  font-size: 1.375rem;
+}
+
+/* --- CONTOH 1: GRID KARTU KATEGORI ------------------------------
+   .galeri adalah container grid. repeat(3, 1fr) = tiga kolom
+   sama lebar, masing-masing 1 bagian dari ruang yang tersisa.
+   gap 16px memberi jarak yang sama di semua sela petak. */
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Kartu biasa: satu petak grid. */
+.kartu {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.kartu h3 {
+  margin-top: 0;
+  color: #555555;
+  font-size: 1rem;
+}
+
+.kartu p {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+}
+
+/* grid-column: span 2 ditulis pada ITEM. Kartu "Total
+   Pengeluaran" melebar menutupi 2 kolom, jadi dia menonjol
+   dibanding kartu biasa yang hanya 1 kolom. */
+.kartu-utama {
+  grid-column: span 2;
+  background-color: #e8f5e9;
+  border: 1px solid darkgreen;
+}
+
+.keterangan {
+  font-size: 0.875rem;
+  color: #555555;
+  font-weight: normal;
+}
+
+.masuk {
+  color: green;
+  font-weight: bold;
+}
+
+.keluar {
+  color: crimson;
+  font-weight: bold;
+}
+
+.petunjuk {
+  font-size: 0.875rem;
+  color: #555555;
+  margin-top: 12px;
+}
+
+/* --- Kotak bagian biasa (dari Hari 3) -------------------------- */
+.kotak {
+  background-color: white;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  margin: 16px 0;
+}
+
+/* Kotak tips: tampilannya sudah disiapkan, tapi wadahnya
+   (.galeri-dua) BELUM grid — itu Tantangan 1. Selama belum
+   dikerjakan, kotak tips menumpuk ke bawah. */
+.kotak-tips {
+  background-color: #e8f5e9;
+  border: 1px solid darkgreen;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+/* --- TANTANGAN 1 — lengkapi aturan ini -------------------------
+   Wadah empat kotak tips hemat. Isi tiga baris yang kosong
+   supaya kotak tersusun dalam grid 2 kolom sama lebar dengan
+   jarak antar kotak 12px. */
+.galeri-dua {
+  /* display: ......; */
+  /* grid-template-columns: ......; */
+  /* gap: ......; */
+}
+
+/* --- @MEDIA QUERY — layar kecil (HP) ----------------------------
+   Kalau lebar layar 600px ke bawah, grid kartu kategori yang
+   tadinya 3 kolom berubah menjadi 1 kolom, dan kartu utama
+   kembali selebar 1 kolom (span 1) supaya tidak meluber. */
+@media (max-width: 600px) {
+  .galeri {
+    grid-template-columns: 1fr;
+  }
+
+  .kartu-utama {
+    grid-column: span 1;
+  }
+}
+
+/* --- Tabel sintaks target -------------------------------------- */
+table {
+  background-color: white;
+  border: 1px solid #cccccc;
+}
+
+th {
+  background-color: darkgreen;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background-color: #f0ead6;
+  padding: 2px 4px;
+}
+
+footer {
+  color: gray;
+  font-size: 14px;
+  margin-top: 32px;
+}
+
+/* ===============================================================
+   TANTANGAN 2 — tulis versi yang BENAR dari aturan rusak ini
+   (lihat index.html untuk kode rusaknya dan petunjuknya).
+   Catatan: aturan yang benar untuk .galeri sebenarnya sudah
+   ada di contoh di atas — tantangan ini melatih matamu
+   menemukan kesalahan, jadi tulis ulang versi benarnya di sini:
+
+
+   =============================================================== */
+
+/* ===============================================================
+   TANTANGAN 3 — tulis aturan @media BARU di bawah ini
+   (layar 600px ke bawah: .galeri-dua menjadi 1 kolom,
+   dan font h2 mengecil menjadi 1.25rem):
+
+
+   =============================================================== */

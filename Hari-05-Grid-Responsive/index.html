@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 5 — CSS GRID & RESPONSIVE
+  Roadmap: Minggu 1, Hari 5 — "CSS Grid & Responsive"
+  Target hari ini: display: grid, satuan relatif (rem, %),
+  dan @media query untuk tampilan mobile.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-05-Grid-Responsive" ini di VS Code
+     (File > Open Folder...). Ada DUA file hari ini:
+       - index.html  (struktur halaman — yang sedang kamu baca)
+       - style.css   (tampilan + aturan Grid hari ini)
+  2. Klik kanan file index.html ini > "Open with Live Server".
+     Perhatikan enam kartu kategori yang tersusun rapi dalam
+     grid 3 kolom — dan kartu "Total Pengeluaran" yang melebar
+     dua kolom. Itulah kerja Grid.
+  3. Kerjakan 5 TANTANGAN di bagian bawah file ini. Sebagian
+     dikerjakan di style.css, sebagian di sini. Simpan file
+     (Ctrl+S), Live Server akan memuat ulang sendiri.
+  4. PENTING: kecilkan jendela browser sampai selebar HP
+     (atau buka DevTools > ikon HP, Ctrl+Shift+M). Lihat grid
+     berubah dari 3 kolom menjadi 1 kolom — itu @media query.
+  5. Kalau sudah selesai (atau mentok dan butuh bantuan), balas
+     lewat WhatsApp. Buck akan memeriksa kodemu dan memberi
+     koreksi lembut. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Grid itu menata petak, seperti menata lapak
+  di pasar
+---------------------------------------------------------------------
+  Kemarin (Hari 4) Flexbox menata BARISAN: satu baris kursi di
+  teras. Hari ini Grid menata PETAK: baris DAN kolom sekaligus,
+  seperti petak-petak lapak di pasar atau petak sawah — ada
+  kolom ke samping dan baris ke bawah, semuanya teratur.
+
+  Flexbox = satu dimensi (satu baris atau satu kolom).
+  Grid    = dua dimensi (baris + kolom sekaligus).
+  Karena itu Grid cocok untuk galeri kartu, dashboard, dan
+  tata letak halaman; Flexbox cocok untuk navbar dan deretan
+  kecil di dalam kartu.
+
+  Grid dihidupkan dari container-nya, sama seperti Flexbox:
+
+    .galeri {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+  1. grid-template-columns = "berapa kolom, dan selebar apa
+     tiap kolomnya". repeat(3, 1fr) artinya "ulangi 3 kali
+     kolom selebar 1fr" — tiga kolom sama lebar.
+  2. fr = satuan FRAKSI: bagian dari ruang yang tersisa.
+     1fr 1fr 1fr = ruang dibagi tiga sama rata. Kalau ditulis
+     2fr 1fr, kolom pertama dua kali kolom kedua.
+  3. gap = jarak antar petak, sama seperti di Flexbox.
+     Ada juga row-gap dan column-gap kalau mau dibedakan.
+  4. grid-column: span 2 pada ITEM artinya "kartu ini
+     melebar menutupi 2 kolom". Dipakai kartu "Total
+     Pengeluaran" di bawah — dia lebih penting, jadi lebih
+     lebar dari kartu biasa.
+
+  SATUAN RELATIF — supaya halaman lentur di semua layar:
+  - rem = relatif terhadap ukuran font dasar halaman
+    (bawaan browser: 1rem = 16px). font-size: 1.5rem berarti
+    24px. Kalau pengguna memperbesar font di browser, semua
+    ukuran rem ikut membesar — bagus untuk aksesibilitas.
+    Pakai rem untuk font dan padding, BUKAN px kaku.
+  - % = relatif terhadap WADAHNYA. width: 50% berarti
+    setengah lebar wadah. Cocok untuk gambar dan kolom
+    yang harus mengikuti lebar layar.
+  - px = ukuran mutlak, tidak berubah. Masih boleh untuk
+    border tipis (1px) atau hal kecil yang memang tetap.
+
+  @MEDIA QUERY — "kalau layarnya sekecil ini, pakai aturan lain":
+    @media (max-width: 600px) {
+      .galeri { grid-template-columns: 1fr; }
+    }
+  Artinya: kalau lebar layar 600px ke bawah (HP), grid yang
+  tadinya 3 kolom berubah menjadi 1 kolom. Tanpa ini, tiga
+  kolom di HP akan terjepit sempit dan susah dibaca.
+
+  Dan jangan lupa baris ini di <head> (sudah ada di file ini):
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  Tanpa viewport, HP akan menampilkan halaman seperti layar
+  desktop yang diperkecil — teks jadi kecil dan harus dicubit
+  untuk memperbesar. Dengan viewport, lebar halaman mengikuti
+  lebar HP.
+
+  Buka style.css sekarang dan cocokkan aturan .galeri dan
+  @media di bawah dengan tampilannya. Kecilkan jendela
+  browser pelan-pelan dan lihat grid berubah sendiri!
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 baris)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai semuanya di tantangan.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari 5 — Grid & Responsive | Belajar Web Michael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">💰 Catat Uang</div>
+    <nav class="menu">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#tips">Tips Hemat</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         CONTOH 1: GRID KARTU KATEGORI (3 kolom di desktop).
+         <div class="galeri"> adalah CONTAINER grid, enam
+         <article class="kartu"> adalah ITEM. Kartu pertama
+         memakai class tambahan "kartu-utama" supaya melebar
+         2 kolom (grid-column: span 2). Di layar HP, @media
+         mengubah grid menjadi 1 kolom dan kartu utama kembali
+         selebar 1 kolom.
+         ========================================================== -->
+    <section id="ringkasan">
+      <h2>Pengeluaran per Kategori</h2>
+      <div class="galeri">
+        <article class="kartu kartu-utama">
+          <h3>Total Pengeluaran</h3>
+          <p class="keluar">Rp925.000</p>
+          <p class="keterangan">Bulan ini, 6 kategori</p>
+        </article>
+        <article class="kartu">
+          <h3>Makanan</h3>
+          <p class="keluar">Rp350.000</p>
+        </article>
+        <article class="kartu">
+          <h3>Transportasi</h3>
+          <p class="keluar">Rp150.000</p>
+        </article>
+        <article class="kartu">
+          <h3>Belanja</h3>
+          <p class="keluar">Rp200.000</p>
+        </article>
+        <article class="kartu">
+          <h3>Tagihan</h3>
+          <p class="keluar">Rp175.000</p>
+        </article>
+        <article class="kartu">
+          <h3>Kesehatan</h3>
+          <p class="keluar">Rp50.000</p>
+        </article>
+      </div>
+      <p class="petunjuk">Kecilkan jendela browser sampai selebar HP dan
+        amati: grid 3 kolom berubah menjadi 1 kolom, dan kartu
+        "Total Pengeluaran" tidak lagi melebar dua kolom.</p>
+    </section>
+
+    <!-- ==========================================================
+         Bagian ini dipakai TANTANGAN 1 & 3. Empat kotak tips
+         masih menumpuk ke bawah — tugasmu menatanya dengan Grid
+         (Tantangan 1) lalu membuatnya responsif (Tantangan 3).
+         ========================================================== -->
+    <section id="tips" class="kotak">
+      <h2>Tips Hemat Minggu Ini</h2>
+      <div class="galeri-dua">
+        <div class="kotak-tips">Masak di rumah 3x seminggu</div>
+        <div class="kotak-tips">Bawa bekal saat keluar kota</div>
+        <div class="kotak-tips">Cek promo sebelum belanja</div>
+        <div class="kotak-tips">Sisihkan Rp10.000 tiap hari</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 5</p>
+    <p><a href="https://developer.mozilla.org/id/docs/Web/CSS/CSS_grid_layout">MDN Web Docs — CSS Grid</a></p>
+  </footer>
+
+  <h2>Tabel Sintaks Target Hari Ini</h2>
+  <table>
+    <tr>
+      <th>Sintaks</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>display: grid</td>
+      <td>Menghidupkan Grid pada container; anak-anaknya tersusun dalam petak baris dan kolom</td>
+      <td>.galeri { display: grid; }</td>
+    </tr>
+    <tr>
+      <td>grid-template-columns</td>
+      <td>Menentukan jumlah dan lebar kolom grid</td>
+      <td>grid-template-columns: 1fr 1fr 1fr;</td>
+    </tr>
+    <tr>
+      <td>repeat(3, 1fr)</td>
+      <td>Jalan pintas: ulangi pola kolom 3 kali, masing-masing selebar 1fr</td>
+      <td>grid-template-columns: repeat(3, 1fr);</td>
+    </tr>
+    <tr>
+      <td>fr (satuan fraksi)</td>
+      <td>Satu bagian dari ruang tersisa di container; 2fr dua kali 1fr</td>
+      <td>grid-template-columns: 2fr 1fr;</td>
+    </tr>
+    <tr>
+      <td>gap</td>
+      <td>Jarak antar petak grid, sama besar di setiap sela (baris dan kolom)</td>
+      <td>gap: 16px;</td>
+    </tr>
+    <tr>
+      <td>grid-column: span 2</td>
+      <td>Item melebar menutupi 2 kolom (ditulis pada ITEM, bukan container)</td>
+      <td>.kartu-utama { grid-column: span 2; }</td>
+    </tr>
+    <tr>
+      <td>rem</td>
+      <td>Satuan relatif terhadap ukuran font dasar halaman (1rem = 16px bawaan); ikut membesar saat font diperbesar</td>
+      <td>font-size: 1.5rem;</td>
+    </tr>
+    <tr>
+      <td>% (persen)</td>
+      <td>Satuan relatif terhadap lebar wadah; mengikuti ukuran layar</td>
+      <td>width: 50%;</td>
+    </tr>
+    <tr>
+      <td>@media (max-width: 600px)</td>
+      <td>Aturan yang hanya berlaku bila lebar layar 600px ke bawah (misalnya HP)</td>
+      <td>@media (max-width: 600px) { .galeri { grid-template-columns: 1fr; } }</td>
+    </tr>
+    <tr>
+      <td>meta viewport</td>
+      <td>Memberi tahu HP agar lebar halaman mengikuti lebar layar, bukan diperkecil seperti desktop</td>
+      <td>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</td>
+    </tr>
+  </table>
+
+  <p>Ingat pasangan ini: <code>grid-template-columns</code> menentukan
+    kolomnya, <code>fr</code> membagi ruangnya, dan
+    <code>@media</code> mengubah aturannya saat layar mengecil.
+    Flexbox untuk barisan, Grid untuk petak.</p>
+
+  <!-- ============================================================
+       5 TANTANGAN KODE — kerjakan di bawah ini / di style.css.
+       Solusi TIDAK ada di file ini; Buck menyimpannya terpisah dan
+       akan membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Di style.css ada aturan .galeri-dua yang belum lengkap
+       (ditandai "TANTANGAN 1"). Wadah itu berisi empat kotak
+       tips hemat di bagian "Tips Hemat Minggu Ini". Lengkapi
+       supaya:
+       - keempat kotak tersusun dalam grid 2 kolom sama lebar
+       - jarak antar kotak 12px
+       Simpan, lalu periksa bagian Tips Hemat di halaman.
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Aturan CSS di bawah ini punya 4 kesalahan, jadi grid-nya
+       tidak bekerja sama sekali. Temukan, lalu tulis versi
+       benarnya di style.css (bagian "TANTANGAN 2"):
+
+       .galeri {
+         display: gridbox;
+         grid-template-columns: repeat(3 1fr);
+         gap 16px;
+       }
+       .kartu-utama {
+         grid-column: span2;
+       }
+
+       Petunjuk: (1) nilai display bukan kata yang dikenal CSS,
+       (2) argumen repeat() dipisah tanda koma, bukan spasi,
+       (3) ada satu tanda titik dua yang hilang, (4) nilai span
+       ditulis dengan spasi: "span 2", bukan "span2".
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol
+       Di style.css (bagian "TANTANGAN 3"), tulis aturan @media
+       BARU untuk layar kecil supaya:
+       - .galeri-dua berubah menjadi 1 kolom saat lebar layar
+         600px ke bawah
+       - ukuran font h2 mengecil menjadi 1.25rem pada layar
+         kecil yang sama
+       Setelah itu kecilkan jendela browser sampai selebar HP
+       dan amati: kotak tips menumpuk satu per satu, dan judul
+       mengecil. Itulah responsive!
+  -->
+
+  <!-- TANTANGAN 4 — Ubah tampilan
+       Ubah style.css contoh di atas, satu per satu, simpan dan
+       amati setiap perubahan sebelum lanjut:
+       a. Pada .galeri, ganti grid-template-columns:
+          repeat(3, 1fr) menjadi repeat(2, 1fr), lalu
+          repeat(4, 1fr). Bagaimana susunan kartunya berubah?
+          Kembalikan ke repeat(3, 1fr).
+       b. Pada .galeri, ganti gap: 16px menjadi 4px, lalu 32px.
+          Bandingkan jarak antar kartunya.
+       c. Pada .kartu-utama, ganti grid-column: span 2 menjadi
+          span 3, lalu hapus baris itu. Apa yang terjadi pada
+          lebar kartu "Total Pengeluaran"? Kembalikan ke span 2.
+       d. Pada @media yang sudah ada, ubah max-width: 600px
+          menjadi 900px. Pada lebar jendela berapa grid berubah
+          menjadi 1 kolom sekarang? Kembalikan ke 600px.
+       e. Pada h2, ubah font-size dari 1.375rem menjadi 22px.
+          Lalu perbesar tampilan browser (Ctrl +). Ukuran judul
+          ikut membesar atau tetap? Bandingkan dengan teks yang
+          memakai rem. Kembalikan ke 1.375rem.
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar
+       di sini):
+       a. Apa bedanya Grid dan Flexbox? Kapan kamu memakai Grid,
+          kapan memakai Flexbox? Bayangkan lapak di pasar dan
+          barisan kursi di teras.
+       b. Kenapa kartu "Total Pengeluaran" memakai grid-column:
+          span 2, bukan membuat kolom pertamanya lebih lebar
+          dengan grid-template-columns: 2fr 1fr 1fr?
+       c. Kalau aturan @media dihapus dari style.css, apa yang
+          terjadi pada tampilan halaman di HP? (Coba dulu, lalu
+          kembalikan!)
+       d. Kenapa memakai rem untuk ukuran font lebih baik
+          daripada px, terutama bagi orang yang memperbesar
+          tampilan browser?
+       e. Kalau baris meta viewport dihapus dari <head>, apa
+          yang terjadi saat halaman dibuka di HP? (Coba di
+          DevTools mode HP bila sempat, lalu kembalikan!)
+  -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Grid Responsif untuk Halaman
+       Catat Uangmu"
+       Kemarin (Hari 4) mini-proyekmu menata halaman catat uang
+       dengan Flexbox. Hari ini buat versi Grid-nya:
+       1. Buat (atau ubah) tiga kartu ringkasan versimu sendiri
+          (misalnya Pemasukan, Pengeluaran, Sisa) menjadi grid
+          3 kolom dengan display: grid +
+          grid-template-columns: repeat(3, 1fr) + gap.
+       2. Buat satu kartu "Total" yang melebar 2 kolom dengan
+          grid-column: span 2 — kartu yang paling penting
+          memang pantas lebih lebar.
+       3. Tambahkan meta viewport di <head> dan satu @media
+          (max-width: 600px) yang mengubah grid menjadi
+          1 kolom di HP. Uji dengan mengecilkan jendela
+          browser sampai selebar HP.
+       4. Bonus bila sempat: ubah font-size judul memakai rem,
+          lalu perbesar tampilan browser (Ctrl +) dan lihat
+          judul ikut membesar.
+       Besok (Hari 6, Sabtu) kita belajar Git & GitHub Dasar
+       plus review Sabtu: kamu akan menjelaskan ulang topik
+       Minggu 1 tanpa melihat catatan. Siapkan dirimu! 🤠
+       ============================================================ -->
+
+</body>
+</html>
