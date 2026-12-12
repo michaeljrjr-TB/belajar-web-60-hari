@@ -1,0 +1,151 @@
+/* ===============================================================
+   HARI 6 — GIT & GITHUB DASAR (file style.css)
+   Hari ini fokusnya ALUR KERJA: kerja -> status -> add ->
+   commit -> push. Diagram alur di bawah memakai Flexbox
+   dari Hari 4, dan tampilannya memakai warna yang sama
+   dengan hari-hari sebelumnya supaya konsisten.
+   =============================================================== */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf6ec;
+  color: #333333;
+  margin: 0;
+  padding: 0 24px 24px;
+}
+
+/* --- NAVBAR (dari Hari 4, masih Flexbox — barisan kecil) ------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: darkgreen;
+  color: white;
+  padding: 14px 20px;
+  margin: 0 -24px 24px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+}
+
+h2 {
+  color: darkgreen;
+  font-size: 1.375rem;
+}
+
+/* --- CONTOH 1: DIAGRAM ALUR KERJA GIT ---------------------------
+   .alur adalah container Flexbox: lima kartu .langkah tersusun
+   sebaris dengan panah di antaranya. Di layar HP, kartu
+   menumpuk ke bawah (lihat @media di bawah). */
+.alur {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* Satu langkah alur: kartu hijau muda dengan teks di tengah. */
+.langkah {
+  background-color: #e8f5e9;
+  border: 1px solid darkgreen;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.875rem;
+  flex: 1;
+}
+
+/* Panah pemisah antar langkah. */
+.panah {
+  font-size: 1.25rem;
+  color: darkgreen;
+  font-weight: bold;
+}
+
+.petunjuk {
+  font-size: 0.875rem;
+  color: #555555;
+  margin-top: 12px;
+}
+
+/* --- CONTOH 2: KOTAK CONTOH git log -----------------------------
+   pre menjaga spasi dan baris baru persis seperti di terminal,
+   jadi contoh hasil git log terlihat seperti aslinya. */
+.kotak {
+  background-color: white;
+  padding: 16px;
+  border: 1px solid #dddddd;
+  margin: 16px 0;
+}
+
+pre {
+  background-color: #f0ead6;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* --- @MEDIA QUERY — layar kecil (HP) ----------------------------
+   Kalau lebar layar 600px ke bawah, diagram alur berubah
+   menjadi satu kolom ke bawah: flex-direction: column, dan
+   panah -> berubah arah menjadi panah ke bawah lewat
+   transform rotate(90deg). */
+@media (max-width: 600px) {
+  .alur {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .panah {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+}
+
+/* --- Tabel sintaks target -------------------------------------- */
+table {
+  background-color: white;
+  border: 1px solid #cccccc;
+}
+
+th {
+  background-color: darkgreen;
+  color: white;
+  padding: 8px;
+}
+
+td {
+  border: 1px solid #dddddd;
+  padding: 8px;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background-color: #f0ead6;
+  padding: 2px 4px;
+}
+
+footer {
+  color: gray;
+  font-size: 14px;
+  margin-top: 32px;
+}

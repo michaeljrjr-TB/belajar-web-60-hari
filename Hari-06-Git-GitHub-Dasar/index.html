@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 6 — GIT & GITHUB DASAR (+ REVIEW SABTU MINGGU 1)
+  Roadmap: Minggu 1, Hari 6 — "Git & GitHub Dasar"
+  Target hari ini: git init, add, commit, push; membuat
+  repository GitHub pertama. Plus review Sabtu 15-20 menit:
+  menjelaskan ulang topik Hari 1-5 tanpa melihat catatan.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-06-Git-GitHub-Dasar" ini di VS Code
+     (File > Open Folder...). Ada DUA file hari ini:
+       - index.html  (yang sedang kamu baca — konsep, tabel,
+                      tantangan, dan review Sabtu)
+       - style.css   (tampilan halaman ini)
+  2. Klik kanan file index.html ini > "Open with Live Server"
+     untuk melihat halaman beserta diagram alur kerja Git.
+  3. Hari ini sebagian besar kerja dilakukan di TERMINAL
+     VS Code (menu Terminal > New Terminal), BUKAN di editor.
+     Perintah-perintah Git ada di tabel di bawah dan di
+     tantangan. Ketik sendiri, jangan salin-tempel buta —
+     mengetik membuat jarimu hafal.
+  4. Syarat: Git sudah terpasang di komputer. Cek dengan
+     mengetik `git --version` di terminal. Kalau belum ada,
+     unduh di https://git-scm.com/downloads lalu
+     pasang seperti aplikasi biasa.
+  5. Kalau sudah selesai (atau mentok dan butuh bantuan),
+     balas lewat WhatsApp. Buck akan memeriksa perintah dan
+     hasil `git log`-mu dan memberi koreksi lembut. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Git itu mesin waktu untuk kodemu
+---------------------------------------------------------------------
+  Bayangkan Buku Piutang: setiap pembayaran dicatat rapi,
+  lengkap dengan tanggal dan keterangan. Kalau ada yang salah
+  catat, kamu bisa melihat kembali catatan lama dan tahu
+  persis apa yang berubah, kapan, dan kenapa.
+
+  Git bekerja begitu untuk kode:
+  - REPOSITORY (repo) = lemari arsip proyekmu. Satu folder
+    proyek = satu repo. Di dalamnya Git menyimpan SEMUA
+    versi file yang pernah kamu simpan.
+  - COMMIT = satu catatan arsip: foto keadaan semua file
+    pada satu momen, lengkap dengan pesan ("Tambah halaman
+    profil") dan waktu. Commit yang rapi membuatmu bisa
+    kembali ke versi mana pun kapan saja.
+  - STAGING AREA = meja sortir sebelum mengarsip. `git add`
+    menaruh file ke meja sortir; `git commit` baru
+    mengarsipkannya. Dua langkah ini sengaja dipisah supaya
+    kamu bisa memilih file mana yang ikut diarsipkan.
+  - GITHUB = lemari arsip yang sama, tapi disimpan di awan
+    (disebut REMOTE). `git push` mengirim commit dari
+    komputermu ke GitHub, jadi kodemu aman walau laptop
+    rusak, dan bisa dibuka dari HP atau komputer lain.
+
+  Alur kerja setiap sesi belajar (hafalkan urutan ini!):
+
+    1. Kerjakan kodenya ......... (di VS Code, seperti biasa)
+    2. git status ............... lihat file apa yang berubah
+    3. git add . ................ sortir semua perubahan
+    4. git commit -m "pesan" .... arsipkan dengan pesan jelas
+    5. git push ................. kirim arsipnya ke GitHub
+
+  Pertama kali saja (sekali per proyek) ada tiga langkah
+  tambahan di awal: git init (buat repo), dan
+  git remote add origin <alamat-repo> (hubungkan ke GitHub).
+
+  Tiga aturan emas pemula:
+  1. Commit SEDIKIT tapi SERING — setiap satu hal selesai,
+     langsung commit. Jangan menumpuk seharian baru commit.
+  2. Pesan commit MENJELASKAN "apa yang berubah", bukan
+     "update" atau "fix" saja. Contoh bagus: "Tambah grid
+     3 kolom di halaman ringkasan".
+  3. Commit dulu, push belakangan boleh — push tidak harus
+     setiap commit, tapi jangan menunda push berhari-hari.
+
+  Mulai Hari 6 ini, biasakan git commit di akhir setiap sesi
+  belajar. Riwayat commit adalah bukti perkembanganmu — dan
+  besok (Hari 7) kamu akan memakai Git untuk menerbitkan
+  Halaman Profil Pribadi lewat GitHub Pages!
+
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 baris)
+---------------------------------------------------------------------
+  Pelajari tabel di halaman ini (bagian "Tabel Sintaks Target"),
+  lalu pakai semuanya di tantangan. Semua perintah diketik di
+  terminal VS Code, di dalam folder proyekmu.
+-->
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari 6 — Git & GitHub Dasar | Belajar Web Michael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">💰 Catat Uang</div>
+    <nav class="menu">
+      <a href="#alur">Alur Git</a>
+      <a href="#tabel">Perintah</a>
+      <a href="#review">Review Sabtu</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         CONTOH 1: DIAGRAM ALUR KERJA GIT (Flexbox dari Hari 4).
+         Lima langkah berurutan: Kerja -> status -> add ->
+         commit -> push. Perhatikan panah "->" di antara
+         langkah: alur ini searah dan berulang setiap sesi.
+         ========================================================== -->
+    <section id="alur">
+      <h2>Alur Kerja Git Setiap Sesi</h2>
+      <div class="alur">
+        <div class="langkah">1. Kerjakan kode di VS Code</div>
+        <div class="panah">&rarr;</div>
+        <div class="langkah"><code>git status</code><br>lihat yang berubah</div>
+        <div class="panah">&rarr;</div>
+        <div class="langkah"><code>git add .</code><br>sortir perubahan</div>
+        <div class="panah">&rarr;</div>
+        <div class="langkah"><code>git commit -m "pesan"</code><br>arsipkan</div>
+        <div class="panah">&rarr;</div>
+        <div class="langkah"><code>git push</code><br>kirim ke GitHub</div>
+      </div>
+      <p class="petunjuk">Tiga langkah pertama kali saja (sekali per
+        proyek): <code>git init</code> lalu buat repo di github.com,
+        lalu <code>git remote add origin &lt;alamat-repo&gt;</code>.
+        Sesudah itu, setiap sesi cukup lima langkah di atas.</p>
+    </section>
+
+    <!-- ==========================================================
+         CONTOH 2: CONTOH RIWAYAT COMMIT.
+         Inilah yang akan kamu lihat saat mengetik `git log`
+         setelah dua commit. Setiap commit punya kode unik
+         (hash), nama penulis, tanggal, dan pesan.
+         ========================================================== -->
+    <section id="contoh-log" class="kotak">
+      <h2>Contoh: Hasil <code>git log</code> Setelah 2 Commit</h2>
+      <pre>commit a1b2c3d4 (HEAD -&gt; main)
+Author: Michael Tambunan &lt;michael@example.com&gt;
+Date:   Sat Dec 12 08:30:00 2026 +0700
+
+    Tambah halaman profil sederhana
+
+commit e5f6a7b8
+Author: Michael Tambunan &lt;michael@example.com&gt;
+Date:   Sat Dec 12 08:15:00 2026 +0700
+
+    Commit pertama: halaman latihan Git</pre>
+      <p class="petunjuk">Commit PALING ATAS adalah yang PALING BARU.
+        Pesan commit dibaca seperti judul catatan: dari pesannya
+        saja orang lain tahu apa yang berubah tanpa membuka kode.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 6</p>
+    <p><a href="https://git-scm.com/doc">Dokumentasi Git</a> · <a href="https://docs.github.com/id/get-started">GitHub Docs — Memulai</a></p>
+  </footer>
+
+  <h2 id="tabel">Tabel Sintaks Target Hari Ini</h2>
+  <table>
+    <tr>
+      <th>Perintah</th>
+      <th>Fungsi</th>
+      <th>Contoh</th>
+    </tr>
+    <tr>
+      <td>git init</td>
+      <td>Membuat repository Git baru di folder ini (sekali saja per proyek; muncul folder tersembunyi .git)</td>
+      <td>git init</td>
+    </tr>
+    <tr>
+      <td>git status</td>
+      <td>Melihat keadaan repo: file apa yang berubah, apa yang sudah di-sortir (staged), dan apa yang belum</td>
+      <td>git status</td>
+    </tr>
+    <tr>
+      <td>git add</td>
+      <td>Menaruh file ke staging area (meja sortir) supaya ikut commit berikutnya; titik (.) berarti semua file yang berubah</td>
+      <td>git add index.html — atau — git add .</td>
+    </tr>
+    <tr>
+      <td>git commit -m "..."</td>
+      <td>Mengarsipkan semua yang ada di staging area menjadi satu commit, dengan pesan di antara tanda kutip</td>
+      <td>git commit -m "Tambah halaman profil sederhana"</td>
+    </tr>
+    <tr>
+      <td>git log</td>
+      <td>Menampilkan riwayat commit dari yang terbaru ke yang terlama; --oneline menampilkan satu baris per commit</td>
+      <td>git log --oneline</td>
+    </tr>
+    <tr>
+      <td>git remote add origin</td>
+      <td>Menghubungkan repo lokal dengan repo di GitHub (sekali saja); origin adalah nama panggilan untuk alamat itu</td>
+      <td>git remote add origin https://github.com/michaeljrjr-TB/profil-michael.git</td>
+    </tr>
+    <tr>
+      <td>git push</td>
+      <td>Mengirim commit dari komputer ke GitHub; -u origin main di push pertama supaya berikutnya cukup git push saja</td>
+      <td>git push -u origin main</td>
+    </tr>
+    <tr>
+      <td>git pull</td>
+      <td>Menarik commit terbaru dari GitHub ke komputer (dipakai kalau repo diubah dari tempat lain, misalnya dari HP)</td>
+      <td>git pull</td>
+    </tr>
+    <tr>
+      <td>git clone</td>
+      <td>Menyalin sebuah repo dari GitHub ke komputer, lengkap dengan seluruh riwayat commit-nya</td>
+      <td>git clone https://github.com/michaeljrjr-TB/belajar-web-60-hari.git</td>
+    </tr>
+    <tr>
+      <td>git branch</td>
+      <td>Melihat cabang (branch) yang ada; cabang utama biasanya bernama main; -M main mengganti nama cabang menjadi main</td>
+      <td>git branch -M main</td>
+    </tr>
+  </table>
+
+  <p>Ingat pasangan ini: <code>git add</code> itu menyortir,
+    <code>git commit</code> itu mengarsipkan, dan
+    <code>git push</code> itu mengirim arsipnya ke GitHub.
+    Tanpa commit, push tidak punya apa-apa untuk dikirim.</p>
+
+  <!-- ============================================================
+       5 TANTANGAN — sebagian besar dikerjakan di TERMINAL
+       VS Code (menu Terminal > New Terminal), di dalam folder
+       latihan-git yang kamu buat di Tantangan 3. Solusi TIDAK
+       ada di file ini; Buck menyimpannya terpisah dan akan
+       membukanya setelah kamu mengirim hasil kerjamu.
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Urutan perintah di bawah ini membuat repository pertama
+       dan mengirimnya ke GitHub. Empat perintahnya kosong —
+       isi dengan perintah yang tepat dari tabel di atas
+       (tulis jawabanmu sebagai komentar di sini, lalu JALANKAN
+       urutan itu di terminal pada Tantangan 3):
+
+         1. .......... (buat repo Git di folder ini)
+         2. .......... (sortir semua file)
+         3. .......... (arsipkan dengan pesan "Commit pertama:
+            halaman latihan Git")
+         4. git remote add origin https://github.com/michaeljrjr-TB/profil-michael.git
+         5. .......... (kirim ke GitHub, cabang main)
+
+       Petunjuk: langkah 1 hanya sekali per proyek, langkah 4
+       juga sekali saja — keduanya tidak diulang tiap sesi.
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Empat perintah di bawah ini SALAH dan akan gagal atau
+       menghasilkan hal yang tidak diinginkan. Temukan
+       kesalahannya, lalu tulis versi benarnya (sebagai
+       komentar di sini):
+
+         a. git comit -m "Tambah halaman profil"
+         b. git add index.html
+            (dijalankan padahal DUA file berubah: index.html
+            DAN style.css — apa akibatnya?)
+         c. git push -u origin main
+            (dijalankan SEBELUM git remote add origin —
+            apa yang akan terjadi?)
+         d. git commit -m Tambah halaman profil
+            (tanpa tanda kutip pada pesannya — apa yang
+            akan terjadi?)
+
+       Petunjuk: (a) ejaan perintahnya, (b) file yang tidak
+       ikut disortir tidak ikut commit, (c) Git belum tahu
+       alamat GitHub-nya, (d) pesan tanpa kutip dibaca
+       sebagai beberapa argumen terpisah.
+  -->
+
+  <!-- TANTANGAN 3 — Tulis dari nol (praktik langsung)
+       Buat repository GitHub pertamamu sendiri, langkah
+       demi langkah, di terminal VS Code:
+       1. Buat folder baru bernama "latihan-git" di komputer,
+          lalu buka folder itu di VS Code.
+       2. Buat file index.html sederhana di folder itu
+          (judul + satu h1 namamu + satu paragraf tentang
+          dirimu — boleh meniru struktur Hari 1).
+       3. Buka terminal VS Code di folder itu, lalu jalankan
+          urutan lengkap dari Tantangan 1: init, add,
+          commit, remote add, push. (Buat dulu repo kosong
+          bernama "profil-michael" di github.com — jangan
+          centang "Add a README file" supaya tidak bentrok.)
+       4. Kalau push meminta login, masuk dengan akun
+          GitHub-mu (michaeljrjr-TB) di jendela yang muncul.
+       5. Buka repo itu di github.com dan periksa: apakah
+          file index.html-mu sudah ada di sana?
+       6. Kirim ke Buck lewat WhatsApp: hasil `git log
+          --oneline` dan tautan repo GitHub-mu.
+       Catatan: kalau muncul pesan "please tell me who you
+       are", jalankan dulu (sekali saja di komputer ini):
+         git config --global user.name "Michael Tambunan"
+         git config --global user.email "email-github-mu"
+       (pakai email yang sama dengan akun GitHub-mu.)
+  -->
+
+  <!-- TANTANGAN 4 — Ubah tampilan & nilai
+       Lanjutkan repo "latihan-git" dari Tantangan 3:
+       a. Ubah isi index.html: ganti teks h1 dengan
+          "Halo, saya Michael — sedang belajar Git!" lalu
+          simpan. Jalankan `git status` — file apa yang
+          tertulis sebagai "modified"? Lalu `git add .` dan
+          `git commit -m "Ubah judul halaman latihan Git"`.
+       b. Jalankan `git log --oneline`. Berapa commit yang
+          tampil sekarang? Mana yang paling atas, dan kenapa
+          urutannya begitu?
+       c. Jalankan `git push`, lalu muat ulang repo di
+          github.com. Apakah perubahan judulmu sudah sampai?
+       d. Coba jalankan `git status` sekali lagi SETELAH
+          commit dan push — apa tulisannya? (Harusnya
+          "nothing to commit, working tree clean".)
+       e. BONUS: ubah warna latar di file style.css halaman
+          HARI INI (bukan di repo latihan-git), simpan,
+          lalu lihat perubahannya di Live Server. Ini
+          latihan "ubah tampilan" seperti hari-hari lalu.
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi output
+       Jawab dengan kata-katamu sendiri (tulis sebagai komentar
+       di sini):
+       a. Apa bedanya `git add` dan `git commit`? Kenapa Git
+          memisahkan dua langkah ini — kenapa tidak langsung
+          commit saja? (Bayangkan meja sortir dan lemari arsip.)
+       b. Apa yang terjadi kalau kamu menjalankan `git push`
+          padahal belum pernah commit sama sekali? Apa pesan
+          error yang muncul, dan apa artinya?
+       c. Kenapa pesan commit harus jelas ("Tambah grid 3 kolom
+          di halaman ringkasan"), bukan sekadar "update" atau
+          "fix"? Bayangkan kamu membuka `git log` sebulan lagi.
+       d. Setelah Tantangan 4, `git log --oneline` menampilkan
+          2 commit. Commit mana yang PALING ATAS, dan apa
+          hubungan urutan itu dengan urutan waktumu mengerjakan?
+       e. Apa bedanya repository LOKAL di komputermu dengan
+          repository di GitHub? Kalau laptopmu hilang besok,
+          mana yang menyelamatkan kodemu — dan kenapa?
+  -->
+
+  <!-- ============================================================
+       REVIEW SABTU — MINGGU 1 (15-20 menit, TANPA melihat
+       catatan dulu!)
+       ==================================================================
+       Tutup semua file latihan Hari 1-5. Lalu, dengan
+       kata-katamu sendiri (tulis sebagai komentar di sini atau
+       ceritakan lewat WhatsApp/voice note), jelaskan:
+       1. HARI 1 — Struktur dasar dokumen HTML: apa saja bagian
+          wajibnya, dan apa fungsi <head> dan <body>?
+       2. HARI 2 — Tag semantik (header, main, section, footer)
+          dan form: kenapa memakai <section> lebih baik
+          daripada <div> sembarangan? Sebut 3 jenis input form.
+       3. HARI 3 — CSS dasar: apa itu selector (tag, class, id),
+          dan apa isi box model (margin, padding, border)?
+       4. HARI 4 — Flexbox: apa bedanya justify-content dan
+          align-items? Kapan kamu memakai Flexbox?
+       5. HARI 5 — Grid & responsive: apa bedanya Grid dan
+          Flexbox? Apa fungsi @media dan meta viewport?
+       6. HARI 6 (hari ini) — Sebutkan urutan 5 langkah alur
+          kerja Git setiap sesi, dari "kerjakan kode" sampai
+          "push".
+
+       CHECKLIST KELULUSAN MINGGU 1 (dari roadmap):
+       [ ] Bisa membuat halaman HTML dengan form
+       [ ] Bisa membuat layout dengan Flexbox
+       [ ] Halaman tampil baik di mobile
+       [ ] Bisa commit dan push ke GitHub
+       Centang yang sudah bisa. Topik yang TIDAK bisa kamu
+       jelaskan tanpa melihat catatan masuk daftar ulang
+       minggu depan — itu normal, dan justru itulah gunanya
+       review ini. Kirim hasil review-mu ke Buck; Buck akan
+       mencatat topik mana yang perlu diulang.
+
+       CATATAN BUCK: sejauh ini belum ada kode yang kamu kirim
+       untuk diperiksa, jadi daftar item lemah masih kosong.
+       Mulai minggu depan, setiap kode yang kamu kirim akan
+       dicatat kelemahannya di sini dan diulang lebih sering.
+       ============================================================ -->
+
+  <!-- ============================================================
+       MINI-PROYEK PERSONAL — "Repo GitHub Pertamamu: Halaman
+       Profil Sederhana"
+       Ini persiapan untuk Mini-Proyek Minggu 1 besok (Senin,
+       Hari 7: Halaman Profil Pribadi Responsif):
+       1. Di repo "profil-michael" yang kamu buat di Tantangan 3,
+          buat halaman profil sederhana: namamu sebagai h1,
+          satu paragraf "Tentang Saya", dan satu daftar (ul)
+          berisi 3 hal tentang dirimu (misalnya: asal Limo
+          Kaum, sedang belajar web, suka mencatat keuangan).
+       2. Beri sentuhan CSS dari Hari 3-5: warna latar yang
+          nyaman, font yang enak dibaca, dan (kalau sempat)
+          deretan kartu memakai Flexbox atau Grid.
+       3. Commit dengan pesan yang jelas ("Tambah halaman
+          profil sederhana"), lalu push ke GitHub.
+       4. Besok (Hari 7) halaman inilah yang akan kita rapikan
+          menjadi Halaman Profil Pribadi Responsif dan
+          diterbitkan lewat GitHub Pages. Siapkan dirimu! 🤠
+       ============================================================ -->
+
+</body>
+</html>
