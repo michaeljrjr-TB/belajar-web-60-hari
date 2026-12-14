@@ -1,0 +1,93 @@
+/* ===============================================================
+   HARI 7 — MINI-PROYEK PROFIL RESPONSIF (style.css)
+   Rangkuman Hari 3-5: selector & box model (H3), Flexbox (H4),
+   Grid & @media (H5). Ada 3 BUG sengaja untuk Tantangan 2 —
+   temukan dan perbaiki!
+   =============================================================== */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fdf6ec;
+  color: #333333;
+  margin: 0;
+  padding: 0 24px 24px;
+}
+
+/* --- NAVBAR (Flexbox, Hari 4) ---------------------------------- */
+.navbar {
+  display: flex;
+  /* BUG 3: nilai di bawah ini salah — navbar jadi menumpuk
+     di kiri, bukan menyebar kiri-kanan. Perbaiki! */
+  justify-content: flex-start;
+  align-items: center;
+  background-color: darkgreen;
+  color: white;
+  padding: 14px 20px;
+  margin: 0 -24px 24px;
+}
+.logo { font-size: 1.25rem; font-weight: bold; }
+.menu { display: flex; gap: 20px; }
+.menu a { color: white; text-decoration: none; }
+
+h1 { color: darkgreen; }
+h2 { color: darkgreen; font-size: 1.375rem; }
+.peran { font-size: 1.125rem; color: #555555; }
+
+.profil, .kotak {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 16px 0;
+}
+
+/* --- KARTU KEAHLIAN (Grid, Hari 5) ------------------------------ */
+.kartu-grid {
+  /* BUG 1: properti di bawah ini salah eja — kartu tidak
+     akan jadi grid. Perbaiki! */
+  display: gird;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.kartu {
+  background-color: #e8f5e9;
+  border: 1px solid darkgreen;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+/* --- FORM KONTAK (Hari 2 + 3) ----------------------------------- */
+label { display: block; margin-top: 12px; font-weight: bold; }
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+button {
+  margin-top: 16px;
+  background-color: darkgreen;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* --- @MEDIA — layar HP (Hari 5) --------------------------------- */
+/* BUG 2: angka di bawah ini terlalu kecil — aturan HP ini
+   praktis tidak pernah aktif. Perbaiki jadi lebar HP wajar! */
+@media (max-width: 60px) {
+  .kartu-grid { grid-template-columns: 1fr; }
+  .navbar { flex-direction: column; gap: 10px; }
+  body { padding: 0 12px 16px; }
+}
+
+table { background-color: white; border: 1px solid #cccccc; }
+th { background-color: darkgreen; color: white; padding: 8px; }
+td { border: 1px solid #dddddd; padding: 8px; }
+code { font-family: "Courier New", monospace; background-color: #f0ead6; padding: 2px 4px; }
+footer { color: gray; font-size: 14px; margin-top: 32px; }

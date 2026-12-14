@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 7 — MINI-PROYEK MINGGU 1: HALAMAN PROFIL PRIBADI RESPONSIF
+  Roadmap: Minggu 1, Hari 7 — "Mini-Proyek Minggu 1"
+  Target hari ini: Halaman Profil Pribadi Responsif (HTML + CSS),
+  tampil rapi di desktop dan mobile, di-push ke GitHub dan
+  dipublikasikan lewat GitHub Pages. + Review 15 menit.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-07-Mini-Proyek-Profil-Responsif" ini di
+     VS Code. Ada DUA file: index.html (ini) dan style.css.
+  2. Klik kanan index.html > "Open with Live Server" untuk
+     melihat kerangka profil contohnya.
+  3. Hari ini BUKAN hari materi baru — ini hari MERANGKAI.
+     Semua bahan sudah kamu pelajari Hari 1-6. Tugasmu:
+     lengkapi kerangka di bawah menjadi profilmu sendiri,
+     rapikan dengan CSS, uji di ukuran HP, lalu terbitkan.
+  4. Kerjakan 5 tantangan berurutan; Tantangan 3 adalah
+     proyek utuhnya. Solusi tidak ada di file ini.
+  5. Selesai / mentok: balas lewat WhatsApp + kirim tautan
+     GitHub Pages-mu. Buck akan memeriksa. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Merangkai, bukan menghafal baru
+---------------------------------------------------------------------
+  Halaman profil yang baik itu seperti papan nama warung:
+  orang lewat 5 detik harus langsung tahu SIAPA, APA yang
+  kamu lakukan, dan BAGAIMANA menghubungimu.
+
+  Bahan dari minggu ini yang kamu rangkai hari ini:
+  - Hari 1: struktur HTML, heading, paragraf, list, link, gambar
+  - Hari 2: header/main/section/footer + form kontak sederhana
+  - Hari 3: selector, warna, font, box model
+  - Hari 4: Flexbox untuk navbar & barisan
+  - Hari 5: Grid untuk kartu + @media untuk HP
+  - Hari 6: git add/commit/push ke repo profil-michael
+
+  GitHub Pages = fitur GitHub yang menerbitkan isi repo
+  menjadi website sungguhan. Syaratnya: file utama bernama
+  index.html di root repo (atau folder yang dipilih), lalu
+  di repo: Settings > Pages > Source: Deploy from a branch,
+  Branch: main, folder /(root), Save. Tunggu 1-2 menit,
+  alamatmu jadi: https://michaeljrjr-TB.github.io/profil-michael/
+  (Kalau repo profil-michael belum jadi di Hari 6, buat dulu
+  hari ini — langkahnya ada di Tantangan 3.)
+
+  Uji responsif tanpa HP: di Chrome tekan F12, klik ikon
+  perangkat (toggle device toolbar), pilih ukuran HP.
+  Tidak ada teks meluber / harus geser kanan-kiri = lulus.
+
+---------------------------------------------------------------------
+  TABEL SINTAKS TARGET HARI INI (10 baris)
+  Semua ini pengulangan Hari 1-6, dipakai bersama hari ini.
+  Lihat tabel di halaman ini.
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari 7 — Mini-Proyek Profil Responsif | Belajar Web Michael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🤠 Michael Tambunan</div>
+    <nav class="menu">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- KERANGKA PROFIL — ini bahan mentah proyekmu.
+         Tantangan 1-4 akan menyuruhmu melengkapi/memperbaiki/
+         mengubah bagian-bagian bertanda TODO di bawah. -->
+    <section id="tentang" class="profil">
+      <!-- TODO Tantangan 1a: ganti teks h1 dengan namamu -->
+      <h1>Nama Kamu Di Sini</h1>
+      <!-- TODO Tantangan 1b: satu kalimat peran, mis.
+           "Sedang belajar HTML, CSS & JavaScript dari Limo Kaum" -->
+      <p class="peran">Peran / kalimat pembuka di sini</p>
+      <!-- TODO Tantangan 1c: paragraf Tentang Saya 2-3 kalimat -->
+      <p>Tulis tentang dirimu di sini.</p>
+    </section>
+
+    <section id="keahlian">
+      <h2>Yang Sedang Kupelajari</h2>
+      <div class="kartu-grid">
+        <div class="kartu"><h3>HTML</h3><p>Struktur &amp; form</p></div>
+        <div class="kartu"><h3>CSS</h3><p>Flexbox, Grid, responsive</p></div>
+        <div class="kartu"><h3>Git &amp; GitHub</h3><p>Commit &amp; push</p></div>
+      </div>
+    </section>
+
+    <section id="kontak" class="kotak">
+      <h2>Hubungi Saya</h2>
+      <!-- Form latihan Hari 2: belum mengirim ke mana-mana,
+           itu wajar — nanti JavaScript yang menghidupkannya. -->
+      <form>
+        <label for="nama">Nama</label>
+        <input id="nama" type="text" placeholder="Nama kamu">
+        <label for="pesan">Pesan</label>
+        <input id="pesan" type="text" placeholder="Tulis pesan">
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan, Hari 7 · Mini-Proyek Minggu 1</p>
+  </footer>
+
+  <h2>Tabel Sintaks Target Hari Ini (rangkuman Hari 1–6)</h2>
+  <table>
+    <tr><th>Sintaks</th><th>Fungsi</th><th>Dari Hari</th></tr>
+    <tr><td>&lt;meta name="viewport"&gt;</td><td>Supaya halaman menyesuaikan lebar HP; tanpa ini @media tidak bekerja benar</td><td>1 &amp; 5</td></tr>
+    <tr><td>header / main / section / footer</td><td>Struktur semantik halaman profil</td><td>2</td></tr>
+    <tr><td>&lt;link rel="stylesheet" href="style.css"&gt;</td><td>Menghubungkan file CSS</td><td>3</td></tr>
+    <tr><td>.kelas { } dan #id { }</td><td>Selector class (banyak elemen) vs id (satu elemen)</td><td>3</td></tr>
+    <tr><td>margin / padding / border</td><td>Box model: jarak luar / jarak dalam / garis tepi</td><td>3</td></tr>
+    <tr><td>display: flex; justify-content; align-items; gap</td><td>Navbar &amp; barisan sebaris</td><td>4</td></tr>
+    <tr><td>display: grid; grid-template-columns</td><td>Kartu keahlian berjajar kolom</td><td>5</td></tr>
+    <tr><td>@media (max-width: 600px) { }</td><td>Aturan khusus layar HP: kolom jadi satu</td><td>5</td></tr>
+    <tr><td>git add . / git commit -m "..." / git push</td><td>Sortir, arsipkan, kirim ke GitHub</td><td>6</td></tr>
+    <tr><td>Settings &gt; Pages &gt; Deploy from a branch (main, /root)</td><td>Menerbitkan repo jadi website GitHub Pages</td><td>7 (baru)</td></tr>
+  </table>
+
+  <!-- ============================================================
+       5 TANTANGAN HARI INI
+       ============================================================ -->
+
+  <!-- TANTANGAN 1 — Lengkapi kode (cloze)
+       Lengkapi kerangka profil di atas:
+       a. h1 = namamu. b. .peran = satu kalimat peran.
+       c. Paragraf Tentang Saya 2-3 kalimat (asal, kegiatan,
+          tujuan belajar web — kata-katamu sendiri).
+       d. Di <head>, periksa dua baris wajib ada: meta charset
+          dan meta viewport. Tulis sebagai komentar di sini:
+          apa yang terjadi di HP kalau meta viewport dihapus?
+  -->
+
+  <!-- TANTANGAN 2 — Perbaiki bug
+       Tiga bug sengaja di style.css (bertanda BUG 1/2/3).
+       Temukan, perbaiki, dan tulis penjelasan singkatnya
+       sebagai komentar di sini:
+       BUG 1: kartu-grid tidak jadi grid (cek nama propertinya)
+       BUG 2: @media tidak pernah aktif di HP (cek angkanya)
+       BUG 3: navbar tidak menyebar kiri-kanan (cek nilainya)
+  -->
+
+  <!-- TANTANGAN 3 — PROYEK UTUH (tulis dari nol di repo-mu)
+       Terbitkan profilmu sungguhan:
+       1. Buka folder repo "profil-michael" dari Hari 6 di
+          VS Code (belum punya? buat repo kosong bernama
+          profil-michael di github.com, clone / init+remote
+          seperti Hari 6 Tantangan 3).
+       2. Salin hasil akhir index.html + style.css hari ini
+          ke folder repo itu (index.html harus di root repo).
+       3. git add . -> git commit -m "Halaman profil pribadi
+          responsif" -> git push
+       4. Di github.com repo profil-michael: Settings > Pages
+          > Source: Deploy from a branch, Branch: main,
+          folder /(root), Save. Tunggu 1-2 menit.
+       5. Buka https://michaeljrjr-TB.github.io/profil-michael/
+          di HP dan komputer. Kirim tautannya ke Buck. 🎉
+  -->
+
+  <!-- TANTANGAN 4 — Ubah tampilan & nilai
+       a. Ganti warna utama (darkgreen) jadi warna pilihanmu
+          di SEMUA tempatnya di style.css. Commit terpisah:
+          "Ganti warna utama profil".
+       b. Tambah kartu ke-4 di kartu-grid (mis. "JavaScript —
+          mulai besok!"). Apa yang terjadi pada grid 3 kolom?
+          Tulis pengamatanmu sebagai komentar di sini.
+       c. Kecilkan jendela browser pelan-pelan sampai @media
+          aktif. Di lebar berapa kartu berubah jadi 1 kolom?
+  -->
+
+  <!-- TANTANGAN 5 — Jelaskan / prediksi + REVIEW 15 MENIT
+       Tanpa melihat catatan dulu, jawab/tulis:
+       a. Kenapa index.html harus di root repo untuk Pages?
+       b. Bedanya membuka file lewat Live Server vs alamat
+          github.io — siapa saja yang bisa melihat masing-masing?
+       c. Review Minggu 1: jelaskan ulang dengan kata sendiri
+          struktur HTML (H1), semantik+form (H2), selector &
+          box model (H3), Flexbox (H4), Grid+@media (H5),
+          alur Git 5 langkah (H6). Yang tidak bisa dijelaskan
+          = daftar ulang minggu depan, catat di sini.
+       Checklist kelulusan Minggu 1 (roadmap):
+       [ ] Halaman HTML dengan form  [ ] Layout Flexbox
+       [ ] Tampil baik di mobile     [ ] Commit & push GitHub
+       [ ] Profil online di GitHub Pages
+  -->
+
+  <!-- MINI-PROYEK PERSONAL (sudah jadi proyek utuh hari ini):
+       Profil ini milikmu — tambahkan SATU sentuhan personal
+       di luar kerangka: foto/inisial, daftar hobi, tautan
+       GitHub-mu, atau kutipan favorit. Commit terpisah. -->
+
+</body>
+</html>
