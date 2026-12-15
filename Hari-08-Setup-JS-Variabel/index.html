@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+  HARI 8 — SETUP JS & VARIABEL
+  Roadmap: Minggu 2, Hari 8 — "Setup JS & Variabel"
+  Target hari ini: Console browser, menghubungkan file .js ke
+  HTML; let vs const; tipe data dasar String, Number, Boolean.
+=====================================================================
+
+  CARA MENGERJAKAN (baca dulu, 2 menit)
+  1. Buka folder "Hari-08-Setup-JS-Variabel" ini di VS Code.
+     Hari ini ada TIGA file: index.html, style.css, script.js.
+  2. Klik kanan index.html > "Open with Live Server".
+  3. Buka Console browser: tekan F12 lalu pilih tab Console,
+     atau tekan Ctrl + Shift + J. Di sanalah hasil JavaScript
+     hari ini muncul. Halaman webnya memang masih sederhana;
+     bintang hari ini adalah Console. ⭐
+  4. Baca konsep dan tabel sintaks di halaman ini, lalu kerjakan
+     5 tantangan di script.js secara berurutan. Setiap selesai
+     satu tantangan, simpan file (Ctrl + S) dan lihat Console.
+  5. Selesai / mentok: balas lewat WhatsApp. Buck akan memeriksa
+     kodemu dan memberi koreksi lembut. 🤠
+
+---------------------------------------------------------------------
+  KONSEP SINGKAT — Variabel itu kotak berlabel
+---------------------------------------------------------------------
+  Bayangkan kamu punya kotak-kotak penyimpanan di rumah.
+  Setiap kotak diberi label, misalnya "nama", "kota", atau
+  "jumlahHariBelajar". Isi kotaknya bisa berupa tulisan,
+  angka, atau status ya/tidak. Di JavaScript, kotak berlabel
+  itu namanya VARIABEL.
+
+  Ada dua cara membuat variabel hari ini:
+  - let   = kotak yang isinya BOLEH diganti nanti.
+            Cocok untuk status belajar: "belum mulai" bisa
+            berubah menjadi "sedang belajar".
+  - const = kotak yang isinya TIDAK BOLEH diganti setelah
+            dibuat. Cocok untuk hal tetap, misalnya nama kota
+            tempat tinggalmu hari ini: "Limo Kaum".
+
+  Tiga tipe data dasar hari ini:
+  - String  = tulisan, selalu diapit tanda kutip.
+              Contoh: "Michael", "Limo Kaum"
+  - Number  = angka, TANPA tanda kutip dan tanpa pemisah ribuan.
+              Contoh: 8, 100000, 3.5
+  - Boolean = status benar/salah, hanya true atau false,
+              TANPA tanda kutip.
+              Contoh: true (sedang belajar), false (belum mulai)
+
+  Console adalah "buku catatan" JavaScript. Perintah
+  console.log(...) menuliskan isi variabel ke Console supaya
+  kita bisa memeriksa apa yang sedang dipikirkan program.
+
+  File script.js dihubungkan ke halaman ini dengan baris
+  <script src="script.js"></script> di bagian bawah body.
+  Tanpa baris itu, browser tidak akan menjalankan JavaScript-mu,
+  sama seperti style.css yang tidak bekerja sebelum dihubungkan
+  dengan <link> pada Hari 3.
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari 8 — Setup JS &amp; Variabel | Belajar Web Michael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="label-hari">Belajar Web 60 Hari · Minggu 2</p>
+    <h1>Hari 8 — Setup JS &amp; Variabel</h1>
+    <p class="pembuka">
+      Selamat datang di JavaScript, Michael! 🎉 Minggu lalu kamu
+      membangun tampilan halaman. Mulai hari ini, halamanmu mulai
+      bisa <strong>mengingat data</strong> dengan variabel.
+    </p>
+  </header>
+
+  <main>
+    <section class="kotak">
+      <h2>Langkah pertama: buka Console</h2>
+      <ol>
+        <li>Buka halaman ini dengan Live Server.</li>
+        <li>Tekan <strong>F12</strong>, lalu pilih tab <strong>Console</strong>.
+            Cara cepatnya: <strong>Ctrl + Shift + J</strong>.</li>
+        <li>Kamu akan melihat beberapa baris contoh dari
+            <code>script.js</code>. Kalau belum terlihat, periksa baris
+            <code>&lt;script src="script.js"&gt;&lt;/script&gt;</code>
+            di bagian bawah file ini.</li>
+      </ol>
+      <p>
+        Tenang saja kalau Console terlihat ramai. Hari ini kita hanya
+        membaca baris yang kita tulis sendiri dengan
+        <code>console.log()</code>.
+      </p>
+    </section>
+
+    <section class="kotak">
+      <h2>Konsep singkat: kotak berlabel</h2>
+      <p>
+        Variabel adalah <strong>kotak berlabel</strong> untuk menyimpan
+        data. Labelnya adalah nama variabel, isinya adalah nilai.
+      </p>
+      <ul>
+        <li><code>let</code> — isi kotak boleh diganti nanti.</li>
+        <li><code>const</code> — isi kotak tidak boleh diganti setelah dibuat.</li>
+        <li><code>String</code> — tulisan di dalam tanda kutip, misalnya
+            <code>"Limo Kaum"</code>.</li>
+        <li><code>Number</code> — angka tanpa tanda kutip, misalnya
+            <code>8</code> atau <code>100000</code>.</li>
+        <li><code>Boolean</code> — hanya <code>true</code> atau
+            <code>false</code>, tanpa tanda kutip.</li>
+      </ul>
+
+      <h3>Contoh kecil</h3>
+      <pre><code>const nama = "Michael";
+const kota = "Limo Kaum";
+let hariBelajar = 8;
+let sedangBelajar = true;
+
+console.log(nama);
+console.log(kota);
+console.log(hariBelajar);
+console.log(sedangBelajar);</code></pre>
+      <p>
+        Nama variabel yang terdiri dari beberapa kata ditulis rapat
+        dengan huruf besar di awal kata berikutnya, misalnya
+        <code>hariBelajar</code> dan <code>sedangBelajar</code>.
+        Gaya ini namanya <em>camelCase</em>.
+      </p>
+    </section>
+
+    <section class="kotak">
+      <h2>Tabel sintaks target hari ini</h2>
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>Sintaks</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></td>
+              <td>Menghubungkan file JavaScript ke halaman HTML.</td>
+            </tr>
+            <tr>
+              <td><code>console.log("Halo");</code></td>
+              <td>Menulis pesan atau isi variabel ke Console browser.</td>
+            </tr>
+            <tr>
+              <td><code>let statusBelajar = "belum mulai";</code></td>
+              <td>Membuat variabel yang nilainya boleh diganti nanti.</td>
+            </tr>
+            <tr>
+              <td><code>const kota = "Limo Kaum";</code></td>
+              <td>Membuat variabel yang nilainya tidak boleh diganti.</td>
+            </tr>
+            <tr>
+              <td><code>let nama = "Michael";</code></td>
+              <td>String: tulisan diapit tanda kutip.</td>
+            </tr>
+            <tr>
+              <td><code>let hariBelajar = 8;</code></td>
+              <td>Number: angka ditulis tanpa tanda kutip.</td>
+            </tr>
+            <tr>
+              <td><code>let sedangBelajar = true;</code></td>
+              <td>Boolean: hanya <code>true</code> atau <code>false</code>, tanpa tanda kutip.</td>
+            </tr>
+            <tr>
+              <td><code>statusBelajar = "sedang belajar";</code></td>
+              <td>Mengganti isi variabel <code>let</code>; kata <code>let</code> tidak ditulis lagi.</td>
+            </tr>
+            <tr>
+              <td><code>console.log(typeof kota);</code></td>
+              <td>Memeriksa tipe data; hasilnya misalnya <code>string</code>, <code>number</code>, atau <code>boolean</code>.</td>
+            </tr>
+            <tr>
+              <td><code>// Ini komentar</code></td>
+              <td>Catatan untuk manusia; tidak dijalankan browser.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kotak">
+      <h2>5 tantangan hari ini</h2>
+      <p>Semua tantangan dikerjakan di <code>script.js</code>.</p>
+      <ol>
+        <li><strong>Lengkapi kode:</strong> isi variabel profil belajar
+            dengan String, Number, dan Boolean yang tepat.</li>
+        <li><strong>Perbaiki bug:</strong> temukan tiga kesalahan pada
+            contoh yang dikomentari, lalu tulis versi benarnya.</li>
+        <li><strong>Tulis dari nol:</strong> buat variabel data awal
+            pencatat keuangan dan tampilkan semuanya di Console.</li>
+        <li><strong>Ubah nilai &amp; tampilan:</strong> ganti status
+            belajar dari “belum mulai” menjadi “sedang belajar”, lalu
+            ganti warna judul halaman di <code>style.css</code>.</li>
+        <li><strong>Prediksi output:</strong> tebak hasil
+            <code>typeof</code> dan perubahan nilai sebelum menjalankan
+            kodenya.</li>
+      </ol>
+    </section>
+
+    <section class="kotak mini-proyek">
+      <h2>Mini-proyek personal: kartu data belajarmu</h2>
+      <p>
+        Di bagian akhir <code>script.js</code>, buat “kartu data”
+        versi Console tentang dirimu hari ini: nama, kota, target
+        belajar, hari belajar ke berapa, dan apakah kamu sudah mulai
+        belajar. Tampilkan setiap isi variabel dengan
+        <code>console.log()</code>. Pilih sendiri mana yang memakai
+        <code>const</code> dan mana yang memakai <code>let</code>,
+        lalu tulis alasanmu sebagai komentar.
+      </p>
+      <p>
+        Ini fondasi kecil untuk aplikasi pencatat keuangan di proyek
+        akhir nanti: setiap aplikasi besar dimulai dari data yang
+        disimpan rapi di variabel. 🌱
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Belajar Web 60 Hari — Michael Tambunan · Hari 8 · Setup JS &amp; Variabel</p>
+  </footer>
+
+  <!-- Baris inilah yang menghubungkan JavaScript ke halaman.
+       Letaknya di bawah, sebelum </body>, supaya isi halaman
+       sudah siap sebelum script dijalankan. -->
+  <script src="script.js"></script>
+</body>
+</html>

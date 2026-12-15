@@ -1,0 +1,135 @@
+/* ===============================================================
+   HARI 8 — SETUP JS & VARIABEL (style.css)
+   Fokus hari ini JavaScript, jadi CSS-nya sederhana dan nyaman
+   dibaca: huruf besar, jarak lega, kontras jelas.
+   Tantangan 4b ada di aturan h1 di bawah.
+   =============================================================== */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  background-color: #fdf6ec;
+  color: #222222;
+  margin: 0;
+  padding: 0 24px 32px;
+}
+
+header,
+main,
+footer {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+header {
+  padding-top: 32px;
+}
+
+.label-hari {
+  color: #555555;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* TANTANGAN 4b: ganti warna judul ini dengan warna pilihanmu.
+   Pastikan tetap mudah dibaca di atas latar krem. */
+h1 {
+  color: darkgreen;
+  font-size: 2.25rem;
+  line-height: 1.25;
+  margin: 8px 0 16px;
+}
+
+h2 {
+  color: darkgreen;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+.pembuka {
+  font-size: 1.25rem;
+}
+
+.kotak {
+  background-color: white;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+
+.mini-proyek {
+  border: 2px solid darkgreen;
+  background-color: #eef7ee;
+}
+
+code {
+  font-family: "Courier New", monospace;
+  background-color: #f0ead6;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+pre {
+  background-color: #263238;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 18px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.bungkus-tabel {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th {
+  background-color: darkgreen;
+  color: white;
+  text-align: left;
+  padding: 10px;
+}
+
+td {
+  border: 1px solid #dddddd;
+  padding: 10px;
+  vertical-align: top;
+}
+
+footer {
+  color: #555555;
+  font-size: 1rem;
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0 14px 24px;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  .kotak {
+    padding: 16px;
+  }
+}
